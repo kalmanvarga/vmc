@@ -1,0 +1,1407 @@
+diff --git a/Makefile b/Makefile
+index d6b3c82..8737bee 100644
+--- a/Makefile
++++ b/Makefile
+@@ -1,5 +1,8 @@
+ FC ?= gfortran
+-FFLAGS ?= -O3 -march=native -ffast-math -std=f2008
++FFLAGS ?= -O3 -std=f2008
++# -ffast-math and -march=native removed: fast-math perturbs erfc/exp/anint and the
++# pivot tests and breaks bit-reproducibility; -march=native binaries fail on
++# heterogeneous cluster nodes.  Add them locally only for benchmarking.
+ LDFLAGS ?= -llapack -lblas
+ TARGET := heg_pf_vmc_accuracy_v5
+ SRC := src/heg_pf_vmc_accuracy_v5.f90
+diff --git a/PATCH_NOTES.md b/PATCH_NOTES.md
+new file mode 100644
+index 0000000..0f38984
+--- /dev/null
++++ b/PATCH_NOTES.md
+@@ -0,0 +1,148 @@
++# Patch notes: multi-κ correlated estimator + per-worker seeds (2026-09-15)
++
++Applies to `heg_pf_vmc_accuracy_v5`. Source file name is unchanged; all
++existing inputs and output lines keep working. Apply with
++`git apply v5_multikappa_seeds.patch` (or copy the patched files).
++
++## 1. Fortran: E_c at the variational optimum κ* (`src/heg_pf_vmc_accuracy_v5.f90`)
++
++New namelist variables
++
++| name | default | meaning |
++|---|---|---|
++| `nkappa` | 0 | number of κ grid points (0 = off, ≤ 64); needs `corr_ref=.true.` and `kappa_ph≠0` |
++| `kappa_min` | 0.4 | first grid point |
++| `kappa_max` | 1.6 | last grid point |
++
++What it does. The correlated-sampling walk is driven by the κ=0 wavefunction,
++so E(κ) for any κ can be evaluated on the *same* configurations. For each
++measurement `corr_measure` now additionally rebuilds the Slater matrices at
++each grid κ and accumulates ⟨w_κ E_L,κ⟩, ⟨w_κ⟩, ⟨w_κ²⟩ (with block and twist
++bookkeeping mirroring the existing single-κ path). `kappa_scan_report`
++(called from `corr_report`) prints
++
++- a table of E_c(κ) ± error and ESS/N per grid point (`#KSCAN` lines),
++- a weighted least-squares fit E_c = bκ + cκ² (through the origin, since κ=0
++  is the product state),
++- κ* = −b/2c and E_c(κ*) = −b²/4c with a leave-one-block-out jackknife
++  error, inflated by the autocorrelation factor of the grid point nearest κ*
++  (`#KOPT kappa* se(kappa*) Ec* se(Ec*) g`),
++- the ratio E_c(kappa_ph)/E_c(κ*) together with the parabola prediction
++  κ_ph(2κ*−κ_ph)/κ*², as a self-consistency check.
++
++The original `E_c,el-ph /N =` line (at the input `kappa_ph`) is unchanged, so
++old parsers still work.
++
++Start-up fix found while testing. In `corr_ref` mode the initial
++`build_slater()`/`photon_heatbath()` ran at κ = `kappa_ph` *before* κ was set
++to zero, so (i) the Sherman–Morrison chain began from the inverse of the
++dressed determinant and was inconsistent with the κ=0 rows for the first
++≤ `nrefresh` = 20 equilibration sweeps, and (ii) the κ≠0 heat bath drew one
++extra random number, so the whole trajectory depended on the value of
++`kappa_ph` even though the walk is at κ=0. Neither affects the equilibrium
++distribution (3000 equilibration sweeps absorb it), so existing production
++results are not invalidated, but it silently broke common-random-numbers
++comparisons between runs with different `kappa_ph`. The patch re-seeds and
++rebuilds at κ=0 after `kappa_run` is set. Verified: a single run at
++`kappa_ph=1.5` and the κ=1.5 grid point of a `kappa_ph=0.2, nkappa=6` run are
++now bitwise identical (E_c, ESS and tuned τ), which is also the end-to-end
++check that the grid path evaluates exactly what a dedicated run would.
++
++The sampled photon-moment diagnostics (`sum_q2`,
++`sum_pq2`) are saved/restored around the grid loop so `photon_report` still
++refers to `kappa_ph` only. A redundant second `build_slater()` in
++`corr_measure` was removed (no effect on results: verified bitwise on the N=2
++validation input).
++
++Cost: one `build_slater` + one `local_energy` per grid point per
++measurement. On the N=54 production input each measurement is preceded by
++`ndecorr=6` sweeps, so `nkappa=7` roughly doubles the wall time per worker
++(measured: 163 s → 300 s for the short test run with `nkappa=6`, `ndecorr=2`).
++Far cheaper than separate runs, and the κ-dependence is noise-free relative
++to the individual error bars because every point shares the configurations.
++
++Test on the N=54, λ=0.10 representative input (short statistics, one twist,
++seed 101, grid 0.5…1.5):
++
++```
++kappa*                =     1.0540 +/-  0.1266
++E_c,el-ph /N (kappa*) =   -9.20013E-04 +/-   7.927E-05
++E_c(kappa_run)/E_c(kappa*) =   0.3458   (parabola predicts  0.3435)
++E_c,el-ph /N (kappa_ph=0.2)  =   -3.18153E-04 +/-   4.730E-05
++```
++
++κ* agrees with the independent six-run scan in the review (κ* = 1.04); the
++absolute E_c values of these 160-measurement test runs scatter by more than
++their block errors suggest (see review §4) and should not be compared to the
++production numbers.
++
++Caveats
++- The jackknife uses block means of the ratio estimator; with few blocks
++  (< ~10) the κ* error is rough. Production (60 blocks, 27 twists) is fine.
++- If κ* falls outside `[kappa_min, kappa_max]` a warning is printed; shift
++  the grid rather than trusting the extrapolation. κ* is expected near 1 at
++  weak coupling and to drift downward as η grows, so a grid 0.4…1.6 is a
++  reasonable default; re-check at λ=0.20 and N=128.
++- E_c(κ*) is the minimum of the *fitted parabola*. E(κ) is exactly a
++  polynomial of degree 2N in κ, not quadratic, but for these couplings the
++  deviation is far below the error bars (all six grid points fit within
++  noise). If the residuals ever become significant, switch to a cubic or just
++  take the lowest grid point.
++- `use_r2`/Fock paths are untouched.
++
++## 2. Launcher: unique RNG seed per worker (`scripts/run_tabc_parallel.py`)
++
++- Worker seed = `base_seed*1000 + twist_index` (the Fortran `rng_seed`
++  scrambles it with a 64-bit multiplier, so adjacent integers give unrelated
++  streams). `--common-seeds` restores the old shared-seed behaviour for a
++  deliberate sharp twist-convergence comparison.
++- Worker-owned keys (`ntwist`, `twist_mode`, `theta`, `seed`) are stripped
++  from the template before the overrides are appended; the generated namelist
++  no longer relies on processor-dependent handling of duplicated names.
++- `raw_results.csv` gains `worker_seed`, `ec_pt`, `kappa_opt`,
++  `kappa_opt_se`, `ec_opt`, `ec_opt_se`; the `seed` column remains the *base*
++  seed so the analyzer groups by independent replica. A new `kappa_scan.csv`
++  holds every `#KSCAN` row.
++- `parse_log` uses anchored regexes and the machine-readable lines.
++- `--shard I/M` runs only every M-th worker (for SLURM job arrays sharing one
++  `--outdir`); a final call without `--shard` merges the CSVs in resume mode.
++
++## 3. Analyzer (`scripts/analyze_parallel.py`)
++
++- Headline is the SE across base seeds (each seed averaged over its twists),
++  for E_c(kappa_ph), E_c(κ*) and κ*. The twist-mean scatter is printed as a
++  convergence diagnostic and explicitly labelled "not an error".
++- Warns when fewer than 6 seeds are present, and when the within-seed twist
++  scatter is < 0.5× the worker error (the common-random-numbers signature of
++  the old launcher: 0.08 in the existing `results/raw_results.csv`).
++
++## 4. Validation (`scripts/validate_parallel.sh`, `inputs/parallel_smoke.in`)
++
++Now also asserts unique worker seeds, that all workers finished, that the κ
++grid was parsed for every worker, and that `kappa_scan.csv` has
++`16 × nkappa` rows. Passes.
++
++## 5. Accuracy-test run package
++
++`inputs/N54_lambda010_accuracy_test.in`, `scripts/run_slurm_array.sbatch`,
++`scripts/collect_accuracy_test.sh`, `scripts/accuracy_report.py` and
++`RUN_PLAN_accuracy_test.md`: a 27 twists × 8 seeds N=54 λ=0.10 run with the κ
++grid, plus a report that tests error-bar calibration, seed independence,
++twist dependence and consistency with the old numbers. See the run plan.
++
++## 6. Other files
++
++- `Makefile`: dropped `-ffast-math -march=native` (see review §6).
++- `inputs/N54_*_representative.in`, `inputs/N128_lambda010.in`,
++  `inputs/corr_validation.in`: `nkappa=7, kappa_min=0.4, kappa_max=1.6`
++  added so κ* is produced by default. `N128_lambda010.in` still has
++  `ncut=8`; the review recommends 12 — left for you to decide together with
++  the λ(N) convention.
++
++## Suggested first use
++
++Re-run the N=54, λ=0.10 ensemble with 27 twists × 6 base seeds (independent
++worker seeds and the κ grid) and compare `E_c(κ*)` with the parabola
++prediction from the old κ=0.2 data, −2.724×10⁻⁴/0.36 ≈ −7.6×10⁻⁴ (the short
++test runs scatter between −6.5 and −9.2×10⁻⁴). That run also gives the first
++honest error bar for κ*.
+diff --git a/RUN_PLAN_accuracy_test.md b/RUN_PLAN_accuracy_test.md
+new file mode 100644
+index 0000000..7c08314
+--- /dev/null
++++ b/RUN_PLAN_accuracy_test.md
+@@ -0,0 +1,96 @@
++# Accuracy test run: N=54, λ=0.10, 27 twists × 8 seeds, κ grid
++
++Purpose: first production-scale run of the patched code. It answers four
++questions at once: what E_c(κ*) and κ* are with an honest error bar; whether
++the per-worker error bars are calibrated; whether the new per-worker seeds
++give statistically independent twists; and whether any twist dependence of
++E_c is resolvable at this precision.
++
++## Files
++
++| file | role |
++|---|---|
++| `inputs/N54_lambda010_accuracy_test.in` | worker template: production system (ncut=9, nequil=3000, ndecorr=6), 40 blocks × 200 steps, `nkappa=7` on 0.4…1.6 |
++| `scripts/run_slurm_array.sbatch` | SLURM job array, 8 tasks × 32 cores, each runs 27 of the 216 workers via `--shard` |
++| `scripts/collect_accuracy_test.sh` | after the array: merges the shards (resume mode), runs the analyzer and the accuracy report |
++| `scripts/accuracy_report.py` | the five tests listed below |
++
++## Cost
++
++Per worker: 51 000 sweeps + 8 000 measurements × 8 local energies (κ_ph + 7
++grid points). Measured on a 2.1 GHz Xeon: 0.19 s/sweep, 0.14 s per local
++energy → ≈ 5.2 h per worker, ≈ 1100 core-hours for all 216. With 8 × 32
++cores each task runs a single wave of 27 workers, so wall time ≈ one worker.
++Set `#SBATCH --time` with margin for your nodes; a worker killed by the time
++limit is simply re-run by `collect_accuracy_test.sh` (resume skips finished
++ones).
++
++Memory per worker is small (the ncut=9 basis is 3071 plane waves; the
++dense `zheev` is done once at start-up).
++
++## Launch
++
++```bash
++make FC=gfortran                       # or your compiler; no -ffast-math
++./scripts/validate_parallel.sh         # 1 s smoke test of the whole chain
++sbatch scripts/run_slurm_array.sbatch  # 216 workers
++# ... when all array tasks are done:
++./scripts/collect_accuracy_test.sh     # -> results/N54_lambda010_accuracy_T27_S8/{summary,accuracy_report}.txt
++```
++
++Override with environment variables if needed, e.g.
++`SEEDS=101,202,303,404 sbatch --array=0-3 scripts/run_slurm_array.sbatch`
++for a half-size first pass (`--shard` uses `SLURM_ARRAY_TASK_COUNT`, so the
++array size can be anything). Without SLURM, on one big node:
++
++```bash
++export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
++nohup python3 scripts/run_tabc_parallel.py \
++  --input inputs/N54_lambda010_accuracy_test.in --exe ./heg_pf_vmc_accuracy_v5 \
++  --ntwist 27 --seeds 101,202,303,404,505,606,707,808 \
++  --outdir results/N54_lambda010_accuracy_T27_S8 > launch_accuracy.log 2>&1 &
++```
++
++then the analyzer and `accuracy_report.py` on the outdir.
++
++**Do not pass `--jobs $(nproc)`.** GNU `nproc` returns
++min(available CPUs, `OMP_NUM_THREADS`), so with `OMP_NUM_THREADS=1` exported
++— which this run needs — it evaluates to 1 and the whole ensemble runs
++serially. Omit `--jobs` (the launcher defaults to the process's CPU affinity
++mask) or pass `--jobs $(nproc --all)`. The launcher prints the number it is
++actually using in its first two lines; check them.
++
++## What the report tests and what to expect
++
++1. **E_c(κ*) and κ*.** Two estimates: (a) the mean over seeds of the
++   per-worker fits, and (b) one parabola fit to the seed-pooled E_c(κ) curve
++   with a jackknife over seeds. Quote (b): per-worker fits of −b²/4c are
++   biased by noise at low statistics (visible on the N=2 smoke test), the
++   pooled curve is not. The two should agree within errors here. Expected:
++   κ* ≈ 1.0–1.1, E_c* ≈ −(6.5–7.6)×10⁻⁴ Ha/e with SE ≈ 1×10⁻⁶ (≈0.15%).
++   The parabola χ²/dof tells you whether the quadratic form is adequate at
++   this precision (the short tests say yes).
++2. **Error-bar calibration.** For each κ: scatter over the 8 seeds at fixed
++   twist ÷ mean quoted worker SE. 1.0 means the autocorrelation-corrected
++   block error is right; the old λ=0.20 30×200 runs gave ≈1.7. If it comes
++   out well above 1, quote seed-based errors only (which the analyzer already
++   does) and consider longer blocks.
++3. **Seed independence.** Scatter over the 27 twists at fixed seed ÷ worker
++   SE. The old shared-seed launcher gave 0.08; independent walks give ≈1
++   (plus any real twist dependence).
++4. **Twist dependence of E_c(κ*).** χ² of the 27 twist means (each ± its
++   seed-SE) about the global mean. χ²/dof ≈ 1 means the twist dependence is
++   below the ~10⁻⁵ per-twist resolution; the old data suggested < 0.1%.
++5. **Consistency.** E_c(κ=0.2) from this run vs the handover value
++   −2.7238×10⁻⁴ ± 7.5×10⁻⁷ (the same system, so the pull should be within a
++   few σ), vs the parabola prediction from the fit, and E_c*/PT_wtilde
++   (short tests: ≈0.89).
++
++## After this run
++
++If tests 2–4 pass, the same launcher settings are production-ready for
++λ=0.20 (re-check that κ* is inside the grid; move the grid if the warning
++appears) and for N=128 once `ncut` and the λ(N) convention are decided (see
++the review). Send back `raw_results.csv`, `kappa_scan.csv`, `summary.txt`
++and `accuracy_report.txt`; the per-worker `run.out` files are only needed if
++something looks off.
+diff --git a/inputs/N128_lambda010.in b/inputs/N128_lambda010.in
+index 5ccc2f2..a186830 100644
+--- a/inputs/N128_lambda010.in
++++ b/inputs/N128_lambda010.in
+@@ -5,6 +5,6 @@
+  ntwist=1, twist_mode=1,
+  nblocks=60, nsteps=300, ndecorr=6, nequil=3000,
+  nopt=0, opt_jas=.false., use_bf=.false.,
+- kappa_ph=0.20, corr_ref=.true.,
++ kappa_ph=0.20, corr_ref=.true., nkappa=7, kappa_min=0.4, kappa_max=1.6,
+  tune_tau=.true., verbose=.false., seed=101
+ /
+diff --git a/inputs/N54_lambda010_accuracy_test.in b/inputs/N54_lambda010_accuracy_test.in
+new file mode 100644
+index 0000000..476c168
+--- /dev/null
++++ b/inputs/N54_lambda010_accuracy_test.in
+@@ -0,0 +1,10 @@
++&vmcinput
++ nelec=54, rs=4.0, photon='cavity', omega_c=0.5, lambda_c=0.10, npol=1,
++ vext_v=0.30, ncell=3, ncut=9,
++ ntwist=1, twist_mode=1,
++ nblocks=40, nsteps=200, ndecorr=6, nequil=3000,
++ nopt=0, opt_jas=.false., use_bf=.false.,
++ kappa_ph=0.20, corr_ref=.true.,
++ nkappa=7, kappa_min=0.4, kappa_max=1.6,
++ tune_tau=.true., acc_target=0.57, verbose=.false., seed=101
++/
+diff --git a/inputs/N54_lambda010_representative.in b/inputs/N54_lambda010_representative.in
+index 8eb32ff..ee1346c 100644
+--- a/inputs/N54_lambda010_representative.in
++++ b/inputs/N54_lambda010_representative.in
+@@ -17,7 +17,7 @@
+  opt_jas=.false.,
+  use_bf=.false.,
+  kappa_ph=0.20,
+- corr_ref=.true.,
++ corr_ref=.true., nkappa=7, kappa_min=0.4, kappa_max=1.6,
+  verbose=.false.,
+  seed=101
+  ntwist=1,
+diff --git a/inputs/N54_lambda020_representative.in b/inputs/N54_lambda020_representative.in
+index 3b7958f..f892268 100644
+--- a/inputs/N54_lambda020_representative.in
++++ b/inputs/N54_lambda020_representative.in
+@@ -3,7 +3,7 @@
+  vext_v=0.30, ncell=3, ncut=9,
+  ntwist=1, twist_mode=1,
+  nblocks=30, nsteps=200, ndecorr=4, nequil=2000, nopt=0,
+- opt_jas=.false., use_bf=.false., kappa_ph=0.20, corr_ref=.true.,
++ opt_jas=.false., use_bf=.false., kappa_ph=0.20, corr_ref=.true., nkappa=7, kappa_min=0.4, kappa_max=1.6,
+  opt_qbar=.true., tune_tau=.true., acc_target=0.57,
+  ngmax=8, ess_min_ratio=0.20,
+  verbose=.false., seed=101
+diff --git a/inputs/corr_validation.in b/inputs/corr_validation.in
+index 53f021b..00c113e 100644
+--- a/inputs/corr_validation.in
++++ b/inputs/corr_validation.in
+@@ -3,6 +3,6 @@
+  vext_v=0.10, ncell=1, ncut=3,
+  ntwist=1, twist_mode=1,
+  nblocks=10, nsteps=20, ndecorr=1, nequil=500, nopt=0,
+- opt_jas=.false., use_bf=.false., kappa_ph=0.20, corr_ref=.true.,
++ opt_jas=.false., use_bf=.false., kappa_ph=0.20, corr_ref=.true., nkappa=7, kappa_min=0.4, kappa_max=1.6,
+  verbose=.false., seed=101
+ /
+diff --git a/inputs/parallel_smoke.in b/inputs/parallel_smoke.in
+index bcb2535..058e66e 100644
+--- a/inputs/parallel_smoke.in
++++ b/inputs/parallel_smoke.in
+@@ -4,5 +4,5 @@
+  ntwist=1, twist_mode=1,
+  nblocks=4, nsteps=12, ndecorr=1, nequil=200, nopt=0,
+  opt_jas=.false., use_bf=.false., kappa_ph=0.20, corr_ref=.true.,
+- verbose=.false., seed=101, tune_tau=.true.
++ verbose=.false., seed=101, tune_tau=.true., nkappa=5, kappa_min=0.4, kappa_max=1.6
+ /
+diff --git a/scripts/accuracy_report.py b/scripts/accuracy_report.py
+new file mode 100644
+index 0000000..53a8b10
+--- /dev/null
++++ b/scripts/accuracy_report.py
+@@ -0,0 +1,162 @@
++#!/usr/bin/env python3
++"""Accuracy tests on a twist x seed ensemble with a kappa grid.
++
++Usage: accuracy_report.py OUTDIR   (expects raw_results.csv and kappa_scan.csv)
++
++Tests
++ 1. Headline: E_c(kappa*) and kappa* with the standard error across base seeds,
++    two ways -- (a) mean of per-worker fits, (b) one fit to the seed-pooled
++    E_c(kappa) curve (jackknife over seeds).  They should agree; (b) is the
++    number to quote because it fits the parabola to the best-determined curve.
++ 2. Error-bar calibration: for each kappa, scatter of the workers of one
++    twist (independent seeds) divided by their quoted SE.  Should be ~1;
++    >1 means the block/autocorrelation error is too small.
++ 3. Seed independence: within one seed, scatter across twists / worker SE.
++    ~1 for independent walks; << 1 is the common-random-numbers signature.
++ 4. Twist dependence: chi^2 of the twist means (over seeds) around the
++    global mean, with the seed-SE of each twist mean.  chi^2/dof ~ 1 means no
++    resolvable twist dependence at this precision.
++ 5. Consistency with the old fixed-kappa production number and with PT.
++"""
++import csv, math, sys
++from collections import defaultdict
++from pathlib import Path
++
++OLD_EC_02 = (-2.7238295e-4, 7.495e-7)   # handover N=54 lambda=0.10, kappa=0.2
++
++
++def mean(x): return sum(x) / len(x)
++def sd(x):
++    if len(x) < 2: return math.nan
++    m = mean(x); return math.sqrt(sum((v - m) ** 2 for v in x) / (len(x) - 1))
++def se(x): return sd(x) / math.sqrt(len(x)) if len(x) >= 2 else math.nan
++def f(s):
++    try: return float(s)
++    except (TypeError, ValueError): return math.nan
++
++
++def fit_parab(ks, ys, ws=None):
++    ws = ws or [1.0] * len(ks)
++    a11 = sum(w * k ** 2 for k, w in zip(ks, ws)); a12 = sum(w * k ** 3 for k, w in zip(ks, ws))
++    a22 = sum(w * k ** 4 for k, w in zip(ks, ws))
++    r1 = sum(w * k * y for k, y, w in zip(ks, ys, ws)); r2 = sum(w * k * k * y for k, y, w in zip(ks, ys, ws))
++    det = a11 * a22 - a12 * a12
++    b = (a22 * r1 - a12 * r2) / det; c = (-a12 * r1 + a11 * r2) / det
++    if c <= 0: return b, c, math.nan, math.nan
++    return b, c, -b / (2 * c), -b * b / (4 * c)
++
++
++def main():
++    out = Path(sys.argv[1])
++    rows = [r for r in csv.DictReader((out / 'raw_results.csv').open())
++            if r['status'] in ('DONE', 'SKIP') and r['ec_per_electron']]
++    for r in rows:
++        r['twist'] = int(r['twist']); r['seed'] = int(r['seed'])
++    scan = [r for r in csv.DictReader((out / 'kappa_scan.csv').open())]
++    for r in scan:
++        r['twist'] = int(r['twist']); r['seed'] = int(r['seed']); r['kappa'] = round(float(r['kappa']), 6)
++    seeds = sorted({r['seed'] for r in rows}); twists = sorted({r['twist'] for r in rows})
++    kappas = sorted({r['kappa'] for r in scan})
++    print(f'# {len(rows)} workers, {len(twists)} twists, {len(seeds)} base seeds, {len(kappas)} kappa grid points')
++    if len(seeds) < 3:
++        print('# WARNING: fewer than 3 seeds -- seed-based errors are meaningless')
++
++    # ---- 1. headline ------------------------------------------------------
++    print('\n# 1. E_c(kappa*) and kappa*')
++    byseed = defaultdict(list); byseed_k = defaultdict(list)
++    for r in rows:
++        if not math.isnan(f(r['ec_opt'])):
++            byseed[r['seed']].append(f(r['ec_opt'])); byseed_k[r['seed']].append(f(r['kappa_opt']))
++    if byseed:
++        sm = [mean(byseed[s]) for s in seeds if s in byseed]; km = [mean(byseed_k[s]) for s in seeds if s in byseed_k]
++        print(f'#  (a) mean of per-worker fits:   E_c* = {mean(sm):+.6e} +/- {se(sm):.2e}   kappa* = {mean(km):.4f} +/- {se(km):.4f}')
++    # pooled curve: per seed, mean over twists at each kappa; then across seeds
++    curve = {k: {} for k in kappas}
++    for r in scan:
++        curve[r['kappa']].setdefault(r['seed'], []).append(f(r['ec_per_electron']))
++    permean = {k: {s: mean(v) for s, v in curve[k].items()} for k in kappas}   # seed -> mean over twists
++    pooled = {k: list(permean[k].values()) for k in kappas}
++    ks = kappas; ys = [mean(pooled[k]) for k in ks]; es = [se(pooled[k]) for k in ks]
++    ws = [1 / e ** 2 if e and not math.isnan(e) and e > 0 else 1.0 for e in es]
++    b, c, kst, est = fit_parab(ks, ys, ws)
++    # jackknife over seeds
++    th = []
++    for s in seeds:
++        yj = [mean([v for ss, v in permean[k].items() if ss != s]) for k in ks]
++        th.append(fit_parab(ks, yj, ws)[2:])
++    n = len(seeds)
++    kj = [t[0] for t in th]; ej = [t[1] for t in th]
++    sek = math.sqrt((n - 1) / n * sum((v - mean(kj)) ** 2 for v in kj)) if n > 1 else math.nan
++    see = math.sqrt((n - 1) / n * sum((v - mean(ej)) ** 2 for v in ej)) if n > 1 else math.nan
++    print(f'#  (b) fit to seed-pooled curve:  E_c* = {est:+.6e} +/- {see:.2e}   kappa* = {kst:.4f} +/- {sek:.4f}   <-- quote')
++    print('#      kappa      E_c(kappa)        seed-SE     resid/SE')
++    for k, y, e in zip(ks, ys, es):
++        res = (y - (b * k + c * k * k)) / e if e > 0 else math.nan
++        print(f'#    {k:7.3f}  {y:+.6e}  {e:.2e}  {res:+6.2f}')
++    chi2 = sum(((y - (b * k + c * k * k)) / e) ** 2 for k, y, e in zip(ks, ys, es) if e > 0)
++    print(f'#    parabola chi^2/dof = {chi2:.2f}/{len(ks) - 2}   (>> 1 would mean E(kappa) is not quadratic at this precision)')
++
++    # ---- 2. error-bar calibration ---------------------------------------
++    print('\n# 2. Error-bar calibration: sd over seeds (fixed twist) / mean quoted worker SE')
++    def calib(vals_by_twist, ses):
++        ratios = [sd(v) / mean(ses) for v in vals_by_twist.values() if len(v) >= 3]
++        return mean(ratios) if ratios else math.nan, len(ratios)
++    bt = defaultdict(list); s_all = []
++    for r in rows:
++        bt[r['twist']].append(f(r['ec_per_electron'])); s_all.append(f(r['ec_se']))
++    rr, nt = calib(bt, s_all)
++    print(f'#    kappa_ph (input)   : {rr:5.2f}   ({nt} twists)')
++    for k in ks:
++        bt = defaultdict(list); s_all = []
++        for r in scan:
++            if r['kappa'] == k:
++                bt[r['twist']].append(f(r['ec_per_electron'])); s_all.append(f(r['ec_se']))
++        rr, nt = calib(bt, s_all)
++        print(f'#    kappa = {k:5.2f}       : {rr:5.2f}')
++    bt = defaultdict(list); s_all = []
++    for r in rows:
++        if not math.isnan(f(r['ec_opt'])):
++            bt[r['twist']].append(f(r['ec_opt'])); s_all.append(f(r['ec_opt_se']))
++    rr, nt = calib(bt, s_all)
++    print(f'#    E_c(kappa*) jackknife: {rr:5.2f}')
++    print('#    (1.0 = calibrated; the old 30x200 lambda=0.20 runs gave ~1.7)')
++
++    # ---- 3. seed independence --------------------------------------------
++    print('\n# 3. Seed independence: sd over twists (fixed seed) / mean worker SE')
++    bs = defaultdict(list); s_all = [f(r['ec_se']) for r in rows]
++    for r in rows: bs[r['seed']].append(f(r['ec_per_electron']))
++    rat = [sd(v) / mean(s_all) for v in bs.values() if len(v) >= 3]
++    if rat:
++        print(f'#    {mean(rat):5.2f}   (old shared-seed launcher: 0.08; independent walks: ~1 plus any real twist dependence)')
++
++    # ---- 4. twist dependence ---------------------------------------------
++    print('\n# 4. Twist dependence of E_c(kappa*): chi^2 of twist means around the global mean')
++    bt = defaultdict(list)
++    for r in rows:
++        if not math.isnan(f(r['ec_opt'])): bt[r['twist']].append(f(r['ec_opt']))
++    tm = {t: (mean(v), se(v)) for t, v in bt.items() if len(v) >= 2}
++    if tm:
++        g = mean([m for m, _ in tm.values()])
++        chi2 = sum(((m - g) / e) ** 2 for m, e in tm.values() if e > 0)
++        print(f'#    chi^2/dof = {chi2:.1f}/{len(tm) - 1};  twist-mean sd = {sd([m for m, _ in tm.values()]):.2e}, '
++              f'mean seed-SE of a twist mean = {mean([e for _, e in tm.values()]):.2e}')
++        print(f'#    max |twist mean - global| / global = {max(abs(m - g) for m, _ in tm.values()) / abs(g) * 100:.2f} %')
++
++    # ---- 5. consistency ---------------------------------------------------
++    print('\n# 5. Consistency checks')
++    ec02 = [mean([f(r['ec_per_electron']) for r in rows if r['seed'] == s]) for s in seeds]
++    m02, e02 = mean(ec02), se(ec02)
++    kph = 0.2
++    if not math.isnan(kst):
++        pred = est * kph * (2 * kst - kph) / kst ** 2
++        print(f'#    E_c(kappa_ph=0.2) this run   = {m02:+.6e} +/- {e02:.2e}')
++        print(f'#    parabola prediction from fit = {pred:+.6e}')
++    print(f'#    handover production value    = {OLD_EC_02[0]:+.6e} +/- {OLD_EC_02[1]:.2e}   '
++          f'(pull = {(m02 - OLD_EC_02[0]) / math.hypot(e02, OLD_EC_02[1]) if e02 > 0 else math.nan:+.1f} sigma)')
++    pt = [f(r['ec_pt']) for r in rows if not math.isnan(f(r['ec_pt']))]
++    if pt and not math.isnan(est):
++        print(f'#    PT_wtilde (twist-averaged)    = {mean(pt):+.6e};   E_c*/PT = {est / mean(pt):.3f}')
++
++
++if __name__ == '__main__':
++    main()
+diff --git a/scripts/analyze_parallel.py b/scripts/analyze_parallel.py
+index 07b32e1..c486571 100755
+--- a/scripts/analyze_parallel.py
++++ b/scripts/analyze_parallel.py
+@@ -1,45 +1,114 @@
+ #!/usr/bin/env python3
++"""Summarise a TABC x seed ensemble produced by run_tabc_parallel.py.
++
++Headline uncertainty = standard error across INDEPENDENT base seeds
++(each seed first averaged over its twists).  The scatter of twist means is
++printed only as a twist-convergence diagnostic: it is NOT an error bar, and
++with shared seeds it is artificially small.
++
++If the workers ran a kappa grid (nkappa > 0), the same is done for
++E_c(kappa*) and kappa*, which are the numbers to quote.
++"""
+ import argparse, csv, math
+ from collections import defaultdict
+ 
+ 
+ def mean(xs): return sum(xs) / len(xs)
+-def se(xs):
++
++
++def sd(xs):
+     if len(xs) < 2: return math.nan
+     m = mean(xs)
+-    return math.sqrt(sum((x-m)**2 for x in xs)/(len(xs)-1)/len(xs))
++    return math.sqrt(sum((x - m) ** 2 for x in xs) / (len(xs) - 1))
++
++
++def se(xs):
++    return sd(xs) / math.sqrt(len(xs)) if len(xs) >= 2 else math.nan
++
++
++def fnum(s):
++    try:
++        return float(s)
++    except (TypeError, ValueError):
++        return math.nan
++
++
++def seed_report(label, rows, key, sekey=None):
++    byseed = defaultdict(list); bytw = defaultdict(list)
++    for r in rows:
++        v = fnum(r.get(key))
++        if math.isnan(v): continue
++        byseed[r['seed']].append(v); bytw[r['twist']].append(v)
++    if not byseed:
++        return None
++    seed_means = [mean(byseed[s]) for s in sorted(byseed)]
++    print(f'# ---- {label} ----')
++    print(f'#   workers            = {sum(len(v) for v in byseed.values())}')
++    print(f'#   base seeds         = {len(seed_means)}')
++    print(f'#   completed twists   = {len(bytw)}')
++    print(f'#   MEAN               = {mean(seed_means):+.10e}')
++    print(f'#   SE (across seeds)  = {se(seed_means):.3e}   <-- quote this')
++    if len(seed_means) < 6:
++        print(f'#   WARNING: only {len(seed_means)} seeds; the SE itself is uncertain by ~{100/math.sqrt(2*(len(seed_means)-1)):.0f}%')
++    twist_means = [mean(bytw[t]) for t in sorted(bytw)]
++    print(f'#   twist-mean scatter = {sd(twist_means):.3e}  (diagnostic only: twist dependence, not an error)')
++    if sekey:
++        wse = [fnum(r.get(sekey)) for r in rows if not math.isnan(fnum(r.get(sekey)))]
++        if wse:
++            print(f'#   mean worker SE     = {mean(wse):.3e}')
++            # common-seed diagnostic: within one seed, twists should scatter
++            # by at least their own statistical error
++            ratios = []
++            for s, vals in byseed.items():
++                if len(vals) >= 3:
++                    ratios.append(sd(vals) / mean(wse))
++            if ratios:
++                r = mean(ratios)
++                print(f'#   within-seed twist sd / worker SE = {r:.2f}')
++                if r < 0.5:
++                    print('#   WARNING: twists sharing a seed are strongly correlated (common random numbers);')
++                    print('#            effective independent samples ~ number of seeds, not number of workers.')
++    for s in sorted(byseed):
++        print(f'#   seed {s:8d}: mean={mean(byseed[s]):+.10e}  n={len(byseed[s])}')
++    return mean(seed_means), se(seed_means)
+ 
+ 
+ def main():
+-    ap=argparse.ArgumentParser()
++    ap = argparse.ArgumentParser()
+     ap.add_argument('csv')
+-    ap.add_argument('--nseed', type=int, default=None)
+-    args=ap.parse_args()
+-    rows=[]
++    args = ap.parse_args()
++    rows = []
+     with open(args.csv, newline='') as f:
+         for r in csv.DictReader(f):
+-            if r['status'] not in ('DONE','SKIP') or not r['ec_per_electron']:
++            if r['status'] not in ('DONE', 'SKIP') or not r['ec_per_electron']:
+                 continue
+-            r['twist']=int(r['twist']); r['seed']=int(r['seed']); r['ec']=float(r['ec_per_electron'])
++            r['twist'] = int(r['twist']); r['seed'] = int(r['seed'])
+             rows.append(r)
+-    bytw=defaultdict(list); byseed=defaultdict(list)
+-    for r in rows:
+-        bytw[r['twist']].append(r['ec']); byseed[r['seed']].append(r['ec'])
+-    print('# twist-average analysis')
++    if not rows:
++        raise SystemExit('no completed workers')
++    print('# per-twist table (mean over seeds)')
++    bytw = defaultdict(list)
++    for r in rows: bytw[r['twist']].append(fnum(r['ec_per_electron']))
+     print('# twist   nseed   mean(Ec/N)        seed-SE')
+     for t in sorted(bytw):
+-        x=bytw[t]
++        x = bytw[t]
+         print(f'{t:7d} {len(x):7d} {mean(x):+.10e} {se(x):.3e}')
+-    # First average over seeds at each twist, then average twists equally.
+-    twist_means=[mean(bytw[t]) for t in sorted(bytw)]
+     print('')
+-    print(f'# completed twists = {len(twist_means)}')
+-    if twist_means:
+-        print(f'# TABC mean Ec/N   = {mean(twist_means):+.10e}')
+-        print(f'# TABC twist-SE    = {se(twist_means):.3e}')
++    seed_report('E_c/N at the input kappa_ph (fixed kappa)', rows, 'ec_per_electron', 'ec_se')
+     print('')
+-    print('# seed diagnostics')
+-    for s in sorted(byseed):
+-        print(f'# seed {s:8d}: mean={mean(byseed[s]):+.10e}  n={len(byseed[s])}')
++    have_opt = any(not math.isnan(fnum(r.get('ec_opt'))) for r in rows)
++    if have_opt:
++        seed_report('E_c/N at kappa* (multi-kappa fit)  <-- production number', rows, 'ec_opt', 'ec_opt_se')
++        print('')
++        seed_report('kappa*', rows, 'kappa_opt', 'kappa_opt_se')
++        print('')
++        pt = [fnum(r.get('ec_pt')) for r in rows if not math.isnan(fnum(r.get('ec_pt')))]
++        if pt:
++            print(f'#   PT_wtilde E_c/N (mean over workers) = {mean(pt):+.6e}')
++    else:
++        print('# (no kappa grid in these runs: E_c is at the FIXED input kappa_ph and is not the')
++        print('#  variational minimum -- rerun with nkappa>0 to obtain E_c(kappa*).)')
++
+ 
+-if __name__=='__main__': main()
++if __name__ == '__main__':
++    main()
+diff --git a/scripts/check_parallel_env.sh b/scripts/check_parallel_env.sh
+new file mode 100755
+index 0000000..540fd3c
+--- /dev/null
++++ b/scripts/check_parallel_env.sh
+@@ -0,0 +1,29 @@
++#!/usr/bin/env bash
++# Why is the parallel run not using all cores?  Run this in the same shell.
++echo "== CPUs =="
++echo "nproc               : $(nproc)     <-- CAUTION: nproc returns min(CPUs, OMP_NUM_THREADS)"
++echo "nproc --all (total) : $(nproc --all)"
++if [ "$(nproc)" -lt "$(nproc --all)" ] && [ -n "${OMP_NUM_THREADS:-}" ]; then
++  echo
++  echo "  *** OMP_NUM_THREADS=${OMP_NUM_THREADS} is capping nproc at $(nproc). ***"
++  echo "  *** Do NOT use --jobs \$(nproc) here: it would run $(nproc) worker(s) at a time.  ***"
++  echo "  *** Omit --jobs (the launcher uses the affinity mask) or pass --jobs \$(nproc --all). ***"
++  echo
++fi
++python3 -c "import os;print('python: cpu_count =',os.cpu_count(),' sched_getaffinity =',len(os.sched_getaffinity(0)))"
++grep -E 'Cpus_allowed_list' /proc/self/status
++command -v taskset >/dev/null && taskset -pc $$ || true
++echo
++echo "== cgroup CPU quota (a quota below 100000*cores throttles the whole run) =="
++for f in /sys/fs/cgroup/cpu.max /sys/fs/cgroup/cpu/cpu.cfs_quota_us /sys/fs/cgroup/cpu/cpu.cfs_period_us; do
++  [ -r "$f" ] && echo "$f: $(cat $f)"
++done
++echo
++echo "== threading env (should all be 1 for process-parallel runs) =="
++for v in OMP_NUM_THREADS OPENBLAS_NUM_THREADS MKL_NUM_THREADS; do echo "$v=${!v:-<unset>}"; done
++echo
++echo "== running workers right now =="
++echo "worker processes : $(pgrep -xc heg_pf_vmc_accuracy_v5 2>/dev/null || echo 0)"
++echo "load average     : $(cut -d' ' -f1-3 /proc/loadavg)"
++ps -C heg_pf_vmc_accuracy_v5 -o pid,psr,pcpu,etime,args --no-headers 2>/dev/null | head -20
++echo "(psr = which CPU each worker is on; all the same number => affinity problem)"
+diff --git a/scripts/collect_accuracy_test.sh b/scripts/collect_accuracy_test.sh
+new file mode 100755
+index 0000000..7e45d66
+--- /dev/null
++++ b/scripts/collect_accuracy_test.sh
+@@ -0,0 +1,14 @@
++#!/usr/bin/env bash
++# Collect a sharded run into one raw_results.csv / kappa_scan.csv and analyse.
++# Resume mode skips every finished worker, so this only parses run.out files
++# (reruns any worker that failed or was killed by the time limit).
++set -euo pipefail
++export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
++INPUT=${INPUT:-inputs/N54_lambda010_accuracy_test.in}
++OUTDIR=${OUTDIR:-results/N54_lambda010_accuracy_T27_S8}
++SEEDS=${SEEDS:-101,202,303,404,505,606,707,808}
++python3 scripts/run_tabc_parallel.py \
++  --input "$INPUT" --exe ./heg_pf_vmc_accuracy_v5 \
++  --ntwist 27 --seeds "$SEEDS" --jobs "${JOBS:-$(nproc --all)}" --outdir "$OUTDIR"
++python3 scripts/analyze_parallel.py "$OUTDIR/raw_results.csv" | tee "$OUTDIR/summary.txt"
++python3 scripts/accuracy_report.py "$OUTDIR" | tee "$OUTDIR/accuracy_report.txt"
+diff --git a/scripts/run_production_parallel.sh b/scripts/run_production_parallel.sh
+index d8c66bf..913bb7a 100755
+--- a/scripts/run_production_parallel.sh
++++ b/scripts/run_production_parallel.sh
+@@ -5,7 +5,7 @@ EXE=${EXE:-./heg_pf_vmc_accuracy_v5}
+ INPUT=${INPUT:-inputs/parallel_smoke.in}
+ NTWIST=${NTWIST:-27}
+ SEEDS=${SEEDS:-101,202,303}
+-JOBS=${JOBS:-$(nproc)}
++JOBS=${JOBS:-$(nproc --all)}   # NOT $(nproc): OMP_NUM_THREADS caps it
+ OUTDIR=${OUTDIR:-results/production_T${NTWIST}}
+ 
+ mkdir -p "$OUTDIR"
+diff --git a/scripts/run_slurm_array.sbatch b/scripts/run_slurm_array.sbatch
+new file mode 100644
+index 0000000..4326f4e
+--- /dev/null
++++ b/scripts/run_slurm_array.sbatch
+@@ -0,0 +1,27 @@
++#!/bin/bash
++#SBATCH --job-name=vmc-acc
++#SBATCH --array=0-7
++#SBATCH --ntasks=1
++#SBATCH --cpus-per-task=32
++#SBATCH --time=12:00:00
++#SBATCH --output=slurm-%A_%a.out
++#
++# N=54, lambda=0.10 accuracy test: 27 twists x 8 base seeds = 216 workers,
++# kappa grid on every worker, unique RNG seed per worker.
++# 8 array tasks x 32 cores: each task runs 27 workers (one wave).
++# Workers are ~5-6 h each on a 2.1 GHz Xeon; adjust --time to your nodes.
++# After the array finishes, run scripts/collect_accuracy_test.sh once.
++set -euo pipefail
++export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
++module load gcc 2>/dev/null || true
++cd "${SLURM_SUBMIT_DIR}"
++[ -x ./heg_pf_vmc_accuracy_v5 ] || make FC=gfortran
++INPUT=${INPUT:-inputs/N54_lambda010_accuracy_test.in}
++OUTDIR=${OUTDIR:-results/N54_lambda010_accuracy_T27_S8}
++SEEDS=${SEEDS:-101,202,303,404,505,606,707,808}
++python3 scripts/run_tabc_parallel.py \
++  --input "$INPUT" --exe ./heg_pf_vmc_accuracy_v5 \
++  --ntwist 27 --seeds "$SEEDS" \
++  --jobs "${SLURM_CPUS_PER_TASK}" \
++  --outdir "$OUTDIR" \
++  --shard "${SLURM_ARRAY_TASK_ID}/${SLURM_ARRAY_TASK_COUNT}"
+diff --git a/scripts/run_tabc_parallel.py b/scripts/run_tabc_parallel.py
+index 89899b8..079f233 100755
+--- a/scripts/run_tabc_parallel.py
++++ b/scripts/run_tabc_parallel.py
+@@ -1,8 +1,34 @@
+ #!/usr/bin/env python3
+-import argparse, concurrent.futures, math, os, re, shutil, subprocess, sys
++"""Run independent 3D TABC twists x seeds as separate processes.
++
++Every worker gets its OWN RNG seed, derived from (base seed, twist index).
++With a shared seed, the 27 twist workers of one base seed follow almost the
++same random walk (the twist changes the orbitals only smoothly), so their
++E_c values are ~90% correlated and the ensemble contains only as many
++independent samples as there are base seeds.  --common-seeds restores the
++old behaviour for a deliberate sharp twist-convergence test.
++"""
++import argparse, concurrent.futures, math, os, re, subprocess, sys
+ from pathlib import Path
+ 
+ 
++def available_cpus():
++    """CPUs this process may actually use.
++
++    os.cpu_count() reports every CPU on the machine even when the shell is
++    pinned to a subset (taskset, numactl, a cgroup/cpuset, some batch
++    systems).  Launching one worker per *installed* CPU while the affinity
++    mask allows only one means N processes time-slicing a single core: the
++    run looks parallel in `ps` but takes N times as long."""
++    try:
++        return len(os.sched_getaffinity(0))
++    except AttributeError:            # not Linux
++        return os.cpu_count() or 1
++
++# keys the launcher owns; any copy in the template is removed first
++WORKER_KEYS = ('ntwist', 'twist_mode', 'theta', 'seed')
++
++
+ def mp_twist(index, nside):
+     idx = index
+     i1 = idx % nside
+@@ -11,78 +37,93 @@ def mp_twist(index, nside):
+     return tuple((i + 0.5) / nside - 0.5 for i in (i1, i2, i3))
+ 
+ 
+-def read_input(path):
+-    text = Path(path).read_text()
+-    return text
++def worker_seed(base_seed, twist_index, common):
++    """Distinct seed per (base seed, twist).  rng_seed() in the Fortran code
++    scrambles the integer with a 64-bit multiplier, so adjacent integers give
++    unrelated streams; the *1000 keeps seeds unique for ntwist <= 999 and
++    makes the base seed recoverable by eye."""
++    if common:
++        return base_seed
++    return base_seed * 1000 + twist_index
+ 
+ 
+-def replace_or_add(text, key, value):
+-    pat = re.compile(r'(^\s*' + re.escape(key) + r'\s*=\s*)([^,\n/]+)', re.I | re.M)
+-    repl = lambda m: m.group(1) + value
+-    if pat.search(text):
+-        return pat.sub(repl, text, count=1)
+-    # Insert immediately after &vmcinput.
+-    return re.sub(r'(&vmcinput\s*)', r'\1\n ' + key + '=' + value + ',', text, count=1, flags=re.I)
++def strip_keys(text, keys):
++    """Remove `key = value,` assignments (theta may carry three values)."""
++    for key in keys:
++        pat = re.compile(r'^\s*' + re.escape(key) + r'\s*=\s*[^\n/]*?,?\s*$\n?', re.I | re.M)
++        text = pat.sub('', text)
++        # inline occurrences on a shared line: "a=1, seed=101, b=2"
++        pat2 = re.compile(r'\b' + re.escape(key) + r'\s*=\s*(?:[-+0-9.eEdD]+\s*,\s*){0,2}[-+0-9.eEdD]+\s*,?', re.I)
++        text = pat2.sub('', text)
++    return text
+ 
+ 
+ def make_input(template, out, theta, seed):
+-    # Put worker-specific overrides LAST in the namelist so they win even if
+-    # the template contains the same keys.  This avoids duplicate-key traps
+-    # that can silently cause all workers to reuse one RNG seed.
+     text = template.rstrip()
+     if text.endswith('/'):
+         text = text[:-1].rstrip()
++    text = strip_keys(text, WORKER_KEYS).rstrip()
+     overrides = (
+-        " ntwist=1,\n"
++        "\n ntwist=1,\n"
+         " twist_mode=1,\n"
+         " theta=%.17g, %.17g, %.17g,\n" % theta +
+         " seed=%d,\n" % seed
+     )
+-    text = text + "\n" + overrides + "/\n"
+-    Path(out).write_text(text)
++    Path(out).write_text(text + overrides + "/\n")
++
++
++FLOAT = r'([+-]?[0-9.]+(?:[Ee][+-]?[0-9]+)?)'
+ 
+ 
+ def parse_log(path):
+     text = Path(path).read_text(errors='replace')
+-    m_ec = re.search(r'E_c,el-ph /N\s*=\s*([+-]?[0-9.]+[Ee][+-]?[0-9]+)\s*\+/-\s*([0-9.]+[Ee][+-]?[0-9]+)', text)
+-    if not m_ec:
+-        # Fallback for raw EC line without error.
+-        m_ec = re.search(r'E_c,el-ph /N\s*=\s*([+-]?[0-9.]+[Ee][+-]?[0-9]+)', text)
++    m_ec = re.search(r'^#\s*E_c,el-ph /N\s*=\s*' + FLOAT + r'\s*\+/-\s*' + FLOAT, text, re.M)
+     if not m_ec:
+         return {'ok': False, 'error': 'No E_c,el-ph /N line found'}
+-    m_acc = re.search(r'accept\s*=\s*([0-9.]+)', text)
+-    m_tau = re.search(r'tau\s*=\s*([0-9.]+)', text)
+-    m_ess = re.search(r'ESS / N\s*=\s*([0-9.]+)', text)
+-    return {
++    m_acc = re.search(r'^#\s*accept\s*=\s*' + FLOAT, text, re.M)
++    m_tau = re.search(r'\(tau\s*=\s*' + FLOAT, text)
++    m_ess = re.search(r'ESS / N\s*=\s*' + FLOAT, text)
++    m_pt = re.search(r'E_c,el-ph /N \(PT\)\s*=\s*' + FLOAT, text)
++    m_kopt = re.search(r'^#KOPT\s+' + r'\s+'.join([FLOAT] * 5), text, re.M)
++    out = {
+         'ok': True,
+         'ec': float(m_ec.group(1)),
+-        'ec_se': float(m_ec.group(2)) if m_ec.lastindex and m_ec.lastindex >= 2 else math.nan,
++        'ec_se': float(m_ec.group(2)),
+         'accept': float(m_acc.group(1)) if m_acc else math.nan,
+         'tau': float(m_tau.group(1)) if m_tau else math.nan,
+         'ess_ratio': float(m_ess.group(1)) if m_ess else math.nan,
++        'ec_pt': float(m_pt.group(1)) if m_pt else math.nan,
++        'kappa_opt': math.nan, 'kappa_opt_se': math.nan,
++        'ec_opt': math.nan, 'ec_opt_se': math.nan,
+     }
++    if m_kopt:
++        out.update(kappa_opt=float(m_kopt.group(1)), kappa_opt_se=float(m_kopt.group(2)),
++                   ec_opt=float(m_kopt.group(3)), ec_opt_se=float(m_kopt.group(4)))
++    out['kscan'] = [tuple(float(x) for x in m.groups())
++                    for m in re.finditer(r'^#KSCAN\s+' + r'\s+'.join([FLOAT] * 4), text, re.M)]
++    return out
+ 
+ 
+ def run_one(job):
+-    idx, twist, seed, template, exe, root, resume = job
+-    jobdir = root / f'twist_{idx:04d}' / f'seed_{seed}'
++    idx, twist, base_seed, seed, template, exe, root, resume = job
++    jobdir = root / f'twist_{idx:04d}' / f'seed_{base_seed}'
+     jobdir.mkdir(parents=True, exist_ok=True)
+     infile = jobdir / 'input.in'
+     outfile = jobdir / 'run.out'
+     if resume and outfile.exists():
+         parsed = parse_log(outfile)
+         if parsed['ok']:
+-            return idx, twist, seed, 'SKIP', parsed
++            return idx, twist, base_seed, seed, 'SKIP', parsed
+     make_input(template, infile, twist, seed)
+     try:
+-        with outfile.open('w') as fh:
+-            p = subprocess.run([str(exe)], stdin=infile.open('r'), stdout=fh, stderr=subprocess.STDOUT, timeout=job[-1] if False else None)
++        with outfile.open('w') as fh, infile.open('r') as fin:
++            p = subprocess.run([str(exe)], stdin=fin, stdout=fh, stderr=subprocess.STDOUT)
+         parsed = parse_log(outfile)
+         if p.returncode != 0:
+-            return idx, twist, seed, 'FAIL', {'ok': False, 'error': f'exit {p.returncode}'}
+-        return idx, twist, seed, 'DONE', parsed
++            return idx, twist, base_seed, seed, 'FAIL', {'ok': False, 'error': f'exit {p.returncode}'}
++        return idx, twist, base_seed, seed, 'DONE', parsed
+     except Exception as exc:
+-        return idx, twist, seed, 'FAIL', {'ok': False, 'error': str(exc)}
++        return idx, twist, base_seed, seed, 'FAIL', {'ok': False, 'error': str(exc)}
+ 
+ 
+ def main():
+@@ -90,47 +131,110 @@ def main():
+     ap.add_argument('--input', required=True)
+     ap.add_argument('--exe', default='./heg_pf_vmc_accuracy_v5')
+     ap.add_argument('--ntwist', type=int, required=True, help='Must be a perfect cube for deterministic MP grid.')
+-    ap.add_argument('--seeds', default='101,202,303')
+-    ap.add_argument('--jobs', type=int, default=max(1, os.cpu_count() or 1))
++    ap.add_argument('--seeds', default='101,202,303', help='base seeds; each worker gets base*1000+twist')
++    ap.add_argument('--jobs', type=int, default=0,
++                    help='concurrent workers (default: number of CPUs this process may use)')
+     ap.add_argument('--outdir', default='results/parallel_tabc')
+     ap.add_argument('--no-resume', action='store_true')
++    ap.add_argument('--common-seeds', action='store_true',
++                    help='OLD behaviour: same RNG seed for every twist of a base seed (correlated twists)')
++    ap.add_argument('--print-jobs', action='store_true',
++                    help='write the worker inputs, print one shell command per worker and exit; '
++                         'feed to any scheduler, e.g.  --print-jobs | xargs -P 16 -I{} sh -c "{}"')
++    ap.add_argument('--shard', default=None, metavar='I/M',
++                    help='run only jobs with index %% M == I (for SLURM job arrays sharing one --outdir); '
++                         'run once more without --shard afterwards to collect the CSVs (resume skips finished workers)')
+     args = ap.parse_args()
+-    nside = round(args.ntwist ** (1/3))
++    shard_i, shard_m = 0, 1
++    if args.shard:
++        shard_i, shard_m = (int(x) for x in args.shard.split('/'))
++        if not (0 <= shard_i < shard_m):
++            raise SystemExit('--shard must be I/M with 0 <= I < M')
++    nside = round(args.ntwist ** (1 / 3))
+     if nside ** 3 != args.ntwist:
+         raise SystemExit('ntwist must be nside^3 for deterministic Monkhorst-Pack TABC')
++    if not args.common_seeds and args.ntwist > 999:
++        raise SystemExit('per-worker seed scheme base*1000+twist needs ntwist <= 999')
+     exe = Path(args.exe).resolve()
+     if not exe.exists():
+         raise SystemExit(f'executable not found: {exe}')
+-    template = Path(args.input).resolve()
++    template = Path(args.input).resolve().read_text()
+     root = Path(args.outdir).resolve()
+     root.mkdir(parents=True, exist_ok=True)
+     seeds = [int(x) for x in args.seeds.split(',') if x.strip()]
+     jobs = []
++    k = 0
+     for i in range(args.ntwist):
+         th = mp_twist(i, nside)
+-        for seed in seeds:
+-            jobs.append((i + 1, th, seed, template.read_text(), exe, root, not args.no_resume))
+-    print(f'# Launching {len(jobs)} independent jobs with max_workers={args.jobs}')
+-    print(f'# {args.ntwist} twists x {len(seeds)} seeds')
++        for base in seeds:
++            if k % shard_m == shard_i:
++                jobs.append((i + 1, th, base, worker_seed(base, i + 1, args.common_seeds),
++                             template, exe, root, not args.no_resume))
++            k += 1
++    ncpu = available_cpus()
++    if args.jobs <= 0:
++        args.jobs = max(1, ncpu)
++    print(f'# CPUs on this machine: {os.cpu_count()};  usable by this process (affinity mask): {ncpu}')
++    if ncpu == 1 and args.jobs > 1:
++        print('# WARNING: this process is restricted to ONE CPU, so the workers will share it')
++        print('#          and the run will NOT be faster than running them one at a time.')
++        print('#          Check with:  taskset -pc $$     (and: nproc --all, cat /proc/self/status | grep Cpus_allowed_list)')
++        print('#          Fix with:    taskset -c 0-$((NCORES-1)) python3 scripts/run_tabc_parallel.py ...')
++    elif args.jobs > ncpu:
++        print(f'# NOTE: --jobs {args.jobs} exceeds the {ncpu} usable CPUs; workers will share cores.')
++    print(f'# Launching {len(jobs)} independent jobs with max_workers={args.jobs}'
++          + (f' (shard {shard_i}/{shard_m} of {k})' if shard_m > 1 else ''))
++    print(f'# {args.ntwist} twists x {len(seeds)} base seeds; worker seeds '
++          + ('SHARED across twists (--common-seeds)' if args.common_seeds else 'unique per (twist, seed)'))
++    if args.print_jobs:
++        for idx, th, base, seed, template_, exe_, root_, _ in jobs:
++            jobdir = root_ / f'twist_{idx:04d}' / f'seed_{base}'
++            jobdir.mkdir(parents=True, exist_ok=True)
++            make_input(template_, jobdir / 'input.in', th, seed)
++            print(f'{exe_} < {jobdir / "input.in"} > {jobdir / "run.out"} 2>&1')
++        print(f'# {len(jobs)} commands; run them, then rerun this script without --print-jobs '
++              f'to collect (resume skips finished workers)', file=sys.stderr)
++        return
+     rows = []
+     with concurrent.futures.ProcessPoolExecutor(max_workers=args.jobs) as pool:
+         futs = [pool.submit(run_one, j) for j in jobs]
+         for fut in concurrent.futures.as_completed(futs):
+-            idx, th, seed, status, parsed = fut.result()
+-            rows.append((idx, th, seed, status, parsed))
++            idx, th, base, seed, status, parsed = fut.result()
++            rows.append((idx, th, base, seed, status, parsed))
+             if parsed.get('ok'):
+-                print(f'twist={idx:4d} seed={seed:8d} {status:4s} theta=({th[0]:+.5f},{th[1]:+.5f},{th[2]:+.5f}) Ec/N={parsed["ec"]:+.8e} SE={parsed["ec_se"]:.3e} acc={parsed["accept"]:.3f}', flush=True)
++                extra = ''
++                if not math.isnan(parsed['ec_opt']):
++                    extra = f' k*={parsed["kappa_opt"]:.3f} Ec*(k*)={parsed["ec_opt"]:+.6e}'
++                print(f'twist={idx:4d} seed={base:6d}/{seed:9d} {status:4s} '
++                      f'theta=({th[0]:+.5f},{th[1]:+.5f},{th[2]:+.5f}) '
++                      f'Ec/N={parsed["ec"]:+.8e} SE={parsed["ec_se"]:.3e} acc={parsed["accept"]:.3f}{extra}', flush=True)
+             else:
+-                print(f'twist={idx:4d} seed={seed:8d} {status:4s} ERROR={parsed.get("error")}', flush=True)
+-    csv = root / 'raw_results.csv'
++                print(f'twist={idx:4d} seed={base:6d}/{seed:9d} {status:4s} ERROR={parsed.get("error")}', flush=True)
++    csv = root / ('raw_results.csv' if shard_m == 1 else f'raw_results_shard{shard_i}of{shard_m}.csv')
+     with csv.open('w') as f:
+-        f.write('twist,theta_x,theta_y,theta_z,seed,status,ec_per_electron,ec_se,acceptance,tau,ess_ratio\n')
+-        for idx, th, seed, status, p in sorted(rows):
++        f.write('twist,theta_x,theta_y,theta_z,seed,worker_seed,status,ec_per_electron,ec_se,'
++                'acceptance,tau,ess_ratio,ec_pt,kappa_opt,kappa_opt_se,ec_opt,ec_opt_se\n')
++        for idx, th, base, seed, status, p in sorted(rows, key=lambda r: (r[0], r[2])):
+             if p.get('ok'):
+-                f.write(f'{idx},{th[0]:.17g},{th[1]:.17g},{th[2]:.17g},{seed},{status},{p["ec"]:.12e},{p["ec_se"]:.12e},{p["accept"]:.8f},{p["tau"]:.8f},{p["ess_ratio"]:.8f}\n')
++                f.write(f'{idx},{th[0]:.17g},{th[1]:.17g},{th[2]:.17g},{base},{seed},{status},'
++                        f'{p["ec"]:.12e},{p["ec_se"]:.12e},{p["accept"]:.8f},{p["tau"]:.8f},{p["ess_ratio"]:.8f},'
++                        f'{p["ec_pt"]:.12e},{p["kappa_opt"]:.8f},{p["kappa_opt_se"]:.8f},'
++                        f'{p["ec_opt"]:.12e},{p["ec_opt_se"]:.12e}\n')
+             else:
+-                f.write(f'{idx},{th[0]:.17g},{th[1]:.17g},{th[2]:.17g},{seed},{status},,,,,\n')
++                f.write(f'{idx},{th[0]:.17g},{th[1]:.17g},{th[2]:.17g},{base},{seed},{status},,,,,,,,,,\n')
++    # kappa-scan table, one row per (twist, seed, kappa)
++    ks = root / ('kappa_scan.csv' if shard_m == 1 else f'kappa_scan_shard{shard_i}of{shard_m}.csv')
++    with ks.open('w') as f:
++        f.write('twist,seed,kappa,ec_per_electron,ec_se,ess_ratio\n')
++        for idx, th, base, seed, status, p in sorted(rows, key=lambda r: (r[0], r[2])):
++            for k, ec, se, ess in p.get('kscan', []):
++                f.write(f'{idx},{base},{k:.6f},{ec:.12e},{se:.12e},{ess:.8f}\n')
+     print(f'# Raw results: {csv}')
++    print(f'# kappa scan : {ks}')
++
+ 
+ if __name__ == '__main__':
+-    main()
++    try:
++        main()
++    except BrokenPipeError:      # e.g. --print-jobs piped into head
++        os._exit(0)
+diff --git a/scripts/validate_parallel.sh b/scripts/validate_parallel.sh
+index 6d7e7d6..d1ed917 100755
+--- a/scripts/validate_parallel.sh
++++ b/scripts/validate_parallel.sh
+@@ -1,4 +1,7 @@
+ #!/usr/bin/env bash
++# Smoke test of the parallel launcher + analyzer on the N=2 input.
++# Checks: (1) all workers finish, (2) outputs differ, (3) twists sharing a
++# base seed are NOT bit-correlated (per-worker seeds), (4) kappa grid parsed.
+ set -euo pipefail
+ rm -rf results/validation_parallel
+ python3 scripts/run_tabc_parallel.py \
+@@ -10,11 +13,16 @@ python3 scripts/run_tabc_parallel.py \
+   --outdir results/validation_parallel
+ python3 scripts/analyze_parallel.py results/validation_parallel/raw_results.csv
+ python3 - <<'PY'
+-import csv
++import csv, math
+ from pathlib import Path
+-p=Path('results/validation_parallel/raw_results.csv')
+-rows=list(csv.DictReader(p.open()))
++rows=list(csv.DictReader(Path('results/validation_parallel/raw_results.csv').open()))
+ assert len(rows)==16, len(rows)
++assert all(r['status'] in ('DONE','SKIP') for r in rows), 'some workers failed'
+ assert len({r['ec_per_electron'] for r in rows})>2, 'seed/twist outputs appear suspiciously identical'
++ws={(r['seed'],r['worker_seed']) for r in rows}
++assert len({w for _,w in ws})==16, 'worker seeds are not unique per (twist, seed)'
++ks=list(csv.DictReader(Path('results/validation_parallel/kappa_scan.csv').open()))
++assert len(ks)==16*5, f'kappa grid rows: {len(ks)}'
++assert all(r['kappa_opt'] not in ('', 'nan') for r in rows), 'kappa* not parsed'
+ print('# validation: PASS')
+ PY
+diff --git a/src/heg_pf_vmc_accuracy_v5.f90 b/src/heg_pf_vmc_accuracy_v5.f90
+index cd1338d..eba86ad 100644
+--- a/src/heg_pf_vmc_accuracy_v5.f90
++++ b/src/heg_pf_vmc_accuracy_v5.f90
+@@ -153,6 +153,17 @@ module params
+   !  The difference is then perfectly paired.
+   logical  :: corr_ref    = .false.
+   real(dp) :: ess_min_ratio = 0.20_dp    ! warn when N_eff / N falls below this
++  !  MULTI-KAPPA CORRELATED ESTIMATOR.  The walk is driven by kappa = 0, so
++  !  E(kappa) can be evaluated for a whole grid of kappa values on the SAME
++  !  configurations at the cost of one extra determinant + local energy per
++  !  grid point per measurement.  E_c(kappa) = E(kappa) - E_CS is then fitted
++  !  to  b kappa + c kappa^2  (exact through kappa = 0) and reported at its
++  !  minimum kappa* = -b/2c.  A fixed, unoptimized kappa_ph underestimates
++  !  |E_c| by the factor kappa_ph(2 kappa* - kappa_ph)/kappa*^2 -- 0.36 for
++  !  kappa_ph = 0.2 and kappa* = 1.  nkappa = 0 disables the grid.
++  integer  :: nkappa      = 0            ! grid points (0 = off; <= 64)
++  real(dp) :: kappa_min   = 0.4_dp       ! grid from kappa_min ...
++  real(dp) :: kappa_max   = 1.6_dp       ! ... to kappa_max, inclusive
+   real(dp) :: kappa_ph    = 0.0_dp      ! amplitude of the q-linear orbital
+                                         ! response; kappa=1 reproduces
+                                         ! first-order perturbation theory
+@@ -185,6 +196,7 @@ module params
+        nopt, nopt_blocks, sr_step, sr_eps, sr_maxstep, adaptive_sr, sr_eps_min, sr_eps_max, &
+        g_ent, alpha_scale, jas_scale, theta, vext_v, ncell, ncut, do_pt,   &
+        use_coulomb, kappa_ph, opt_kappa, nfock, nfock_iter, nwin, corr_ref, ess_min_ratio, &
++       nkappa, kappa_min, kappa_max,                                        &
+        nequil,                                                             &
+        nblocks,                                                            &
+        nsteps, ndecorr, tau, tune_tau, acc_target, seed, ngmax,          &
+@@ -1287,6 +1299,16 @@ program heg_pf_vmc
+   real(dp) :: cs_block_delta(20000)
+   integer  :: cs_nb = 0, cs_nblock = 0
+   real(dp), allocatable :: cs_twise(:)
++  ! ---- multi-kappa grid accumulators (index = grid point) ----
++  real(dp), allocatable :: ck_grid(:)                     ! kappa values
++  real(dp), allocatable :: ck_w(:), ck_wE(:), ck_w2(:)    ! this twist
++  real(dp), allocatable :: ck_bw(:), ck_bwE(:)            ! this block
++  real(dp), allocatable :: ck_wT(:), ck_wET(:), ck_w2T(:) ! all twists
++  real(dp), allocatable :: ck_block(:,:)   ! (20000,nk) block E_c within twist
++  real(dp), allocatable :: ck_ball(:,:)    ! (20000,nk) block E_c, all twists
++  real(dp), allocatable :: ck_bl(:,:)      ! (20000,nk) twist E_c
++  real(dp), allocatable :: ck_twise(:,:)   ! (20000,nk) paired SE per twist
++  integer  :: ck_gnb = 0                   ! global block counter
+   real(dp), allocatable :: qbar(:), uph(:)      ! displacement and q-qbar
+   real(dp), allocatable :: dvec(:), mmat(:,:), dacc(:), macc(:,:)
+   real(dp), allocatable :: xbf(:,:)          ! backflow quasi-coordinates
+@@ -1383,6 +1405,34 @@ program heg_pf_vmc
+   allocate(twiste(ntwist))
+   allocate(cs_twise(ntwist)) ; cs_twise = 0.0_dp
+   allocate(stage_bl(nblocks*ntwist,2)) ; stage_bl = 0.0_dp
++  if (nkappa > 0) then
++     if (.not. (corr_ref .and. kappa_ph /= 0.0_dp)) then
++        write(*,'(a)') '# ERROR: nkappa > 0 needs corr_ref=.true. and kappa_ph /= 0.'
++        stop 1
++     end if
++     if (nkappa > 64) then
++        write(*,'(a)') '# ERROR: nkappa must be <= 64.' ; stop 1
++     end if
++     if (nkappa > 1 .and. kappa_max <= kappa_min) then
++        write(*,'(a)') '# ERROR: kappa_max must exceed kappa_min.' ; stop 1
++     end if
++     allocate(ck_grid(nkappa), ck_w(nkappa), ck_wE(nkappa), ck_w2(nkappa))
++     allocate(ck_bw(nkappa), ck_bwE(nkappa))
++     allocate(ck_wT(nkappa), ck_wET(nkappa), ck_w2T(nkappa))
++     allocate(ck_block(20000,nkappa), ck_ball(20000,nkappa))
++     allocate(ck_bl(20000,nkappa), ck_twise(20000,nkappa))
++     do i = 1, nkappa
++        if (nkappa == 1) then
++           ck_grid(i) = kappa_min
++        else
++           ck_grid(i) = kappa_min + (kappa_max-kappa_min)*real(i-1,dp)/real(nkappa-1,dp)
++        end if
++     end do
++     ck_w = 0.0_dp ; ck_wE = 0.0_dp ; ck_w2 = 0.0_dp
++     ck_bw = 0.0_dp ; ck_bwE = 0.0_dp
++     ck_wT = 0.0_dp ; ck_wET = 0.0_dp ; ck_w2T = 0.0_dp
++     ck_block = 0.0_dp ; ck_ball = 0.0_dp ; ck_bl = 0.0_dp ; ck_twise = 0.0_dp
++  end if
+   dr_gr = rcut/real(nbins_gr,dp)
+   gr = 0.0_dp ; sk = 0.0_dp ; nph = 0.0_dp
+ 
+@@ -1504,10 +1554,29 @@ program heg_pf_vmc
+   if (corr_ref .and. kappa_ph /= 0.0_dp) then
+      kappa_run = kappa_ph
+      kappa_ph  = 0.0_dp
++     !  The initial build_slater()/photon_heatbath() above ran at
++     !  kappa = kappa_run, so the inverse matrices are those of the DRESSED
++     !  determinant: rebuild at kappa = 0 so the Sherman-Morrison chain starts
++     !  consistent (previously it was inconsistent for the first <= nrefresh
++     !  equilibration sweeps) and so the walk -- and hence a
++     !  common-random-numbers comparison across kappa_ph values -- does not
++     !  depend on kappa_run.  (The independence-Metropolis heat bath at
++     !  kappa /= 0 also drew one extra random number; re-seed so the stream
++     !  is the same for every kappa_ph.)
++     call rng_seed(seed)
++     do i = 1, nelec
++        rel(:,i) = [urand(),urand(),urand()]*boxl
++     end do
++     call build_slater()
++     call photon_heatbath()
++     rel0 = rel
+      write(*,'(a)') '#'
+      write(*,'(a,f9.5)') '# CORRELATED SAMPLING: walk driven by kappa = 0,'//&
+           ' reweighted to kappa =', kappa_run
+      write(*,'(a)') '#   E_CS and E come from the SAME configurations.'
++     if (nkappa > 0) write(*,'(a,i0,a,f6.3,a,f6.3,a)')                        &
++          '#   plus a kappa grid of ', nkappa, ' points on [', kappa_min,      &
++          ',', kappa_max, '] for E_c(kappa*).'
+   end if
+ 
+   !  Re-seed HERE, after optimization: stage 1 runs the optimizer and so
+@@ -1602,6 +1671,7 @@ program heg_pf_vmc
+         bl_e=0 ; bl_e2=0 ; bl_t=0 ; bl_v=0 ; bl_pa=0 ; bl_di=0 ; bl_ph=0
+         bl_im=0
+         cs_bw = 0.0_dp ; cs_bwE = 0.0_dp ; cs_bE0 = 0.0_dp ; cs_bn = 0.0_dp
++        if (nkappa > 0) then ; ck_bw = 0.0_dp ; ck_bwE = 0.0_dp ; end if
+         do is = 1, nsteps
+            do id = 1, ndecorr
+               call sweep()
+@@ -1631,6 +1701,13 @@ program heg_pf_vmc
+            cs_nblock = cs_nblock + 1
+            if (cs_nblock <= 20000) cs_block_delta(cs_nblock) = &
+                 (cs_bwE/cs_bw - cs_bE0/cs_bn)/nelec
++           if (nkappa > 0 .and. cs_nblock <= 20000) then
++              ck_gnb = min(ck_gnb + 1, 20000)
++              do i = 1, nkappa
++                 ck_block(cs_nblock,i) = (ck_bwE(i)/ck_bw(i) - cs_bE0/cs_bn)/nelec
++                 ck_ball(ck_gnb,i)     = ck_block(cs_nblock,i)
++              end do
++           end if
+         end if
+         nbtot = nbtot + 1
+         blocke(nbtot) = bl_e/nelec ; blocki(nbtot) = bl_im/nelec
+@@ -1657,6 +1734,16 @@ program heg_pf_vmc
+         cs_twise(cs_nb) = autocorr_se(cs_block_delta(1:cs_nblock), cs_nblock)
+         cs_wT = cs_wT + cs_w ; cs_wET = cs_wET + cs_wE
+         cs_w2T = cs_w2T + cs_w2
++        if (nkappa > 0) then
++           do i = 1, nkappa
++              ck_bl(cs_nb,i)    = (ck_wE(i)/ck_w(i) - cs_E0/cs_n)/nelec
++              ck_twise(cs_nb,i) = autocorr_se(ck_block(1:cs_nblock,i), cs_nblock)
++              ck_wT(i)  = ck_wT(i)  + ck_w(i)
++              ck_wET(i) = ck_wET(i) + ck_wE(i)
++              ck_w2T(i) = ck_w2T(i) + ck_w2(i)
++           end do
++           ck_w = 0.0_dp ; ck_wE = 0.0_dp ; ck_w2 = 0.0_dp
++        end if
+         cs_E0T = cs_E0T + cs_E0 ; cs_nT = cs_nT + cs_n
+         cs_w = 0.0_dp ; cs_wE = 0.0_dp ; cs_E0 = 0.0_dp ; cs_n = 0.0_dp ; cs_w2 = 0.0_dp
+         cs_nblock = 0
+@@ -2723,15 +2810,31 @@ contains
+     real(dp), intent(in) :: el0
+     real(dp) :: ld0, ldk, w, a0k, bk(nent), ck(nent,nent)
+     real(dp) :: dk(max(nmode,1)), mk(max(nmode,1),max(nmode,1))
+-    real(dp) :: eik, t_,v_,p_,d_,h_, elk
++    real(dp) :: eik, t_,v_,p_,d_,h_, elk, sq2, spq2, snq
++    integer  :: ik
+     ld0 = logdet_now()
+     kappa_ph = kappa_run
+-    call build_slater()
++    call build_slater()             ! aup/adn at kappa_run, current q
+     ldk = logdet_now()
+-    call build_slater()
+     call local_energy(a0k, bk, ck, dk, mk, eik, t_,v_,p_,d_,h_)
+     elk = a0k
+     w = exp(2.0_dp*(ldk - ld0))
++    !  kappa grid on the SAME configuration (common random numbers).
++    !  local_energy also feeds the sampled photon moments (sum_q2 etc.);
++    !  keep those for kappa_run only.
++    sq2 = sum_q2 ; spq2 = sum_pq2 ; snq = n_q2
++    do ik = 1, nkappa
++       kappa_ph = ck_grid(ik)
++       call build_slater()
++       ldk = logdet_now()
++       call local_energy(a0k, bk, ck, dk, mk, eik, t_,v_,p_,d_,h_)
++       ck_w(ik)   = ck_w(ik)   + exp(2.0_dp*(ldk - ld0))
++       ck_w2(ik)  = ck_w2(ik)  + exp(4.0_dp*(ldk - ld0))
++       ck_wE(ik)  = ck_wE(ik)  + exp(2.0_dp*(ldk - ld0))*a0k
++       ck_bw(ik)  = ck_bw(ik)  + exp(2.0_dp*(ldk - ld0))
++       ck_bwE(ik) = ck_bwE(ik) + exp(2.0_dp*(ldk - ld0))*a0k
++    end do
++    sum_q2 = sq2 ; sum_pq2 = spq2 ; n_q2 = snq
+     kappa_ph = 0.0_dp
+     call build_slater()
+     cs_w  = cs_w  + w
+@@ -2814,6 +2917,7 @@ contains
+     write(*,'(a,f10.5)')  '#   ESS / N               = ', essr
+     if (essr < ess_min_ratio) write(*,'(a,f10.5,a)') '#   WARNING: ESS/N = ', essr, &
+          ' below configured threshold; direct sampling is recommended.'
++    if (nkappa > 0) call kappa_scan_report(ecs, ec/nelec)
+     call density_q2(peps(:,1), q2v)
+     if (q2v > 0.0_dp) then
+        wtv = sqrt(omega_c**2 + real(nelec,dp)*lambda_c**2)
+@@ -2847,6 +2951,126 @@ contains
+          '#   WARNING: <w> far from 1; reweighting is strained.'
+   end subroutine corr_report
+ 
++  !-------------------------------------------------------------------
++  !  Multi-kappa report: E_c(kappa) on the grid, weighted fit to
++  !  b kappa + c kappa^2 (the ansatz is the product state at kappa = 0, so
++  !  the curve passes through the origin), and the minimum
++  !      kappa* = -b/(2c),   E_c* = -b^2/(4c).
++  !  Errors: per grid point as in corr_report (paired autocorrelation-aware
++  !  block error, plus twist dispersion for ntwist > 1); for kappa* and
++  !  E_c*, leave-one-block-out jackknife over all blocks, inflated by the
++  !  autocorrelation factor of the grid point nearest kappa*.
++  !-------------------------------------------------------------------
++  subroutine kappa_scan_report(ecs, ec_run)
++    real(dp), intent(in) :: ecs, ec_run
++    real(dp) :: eck(nkappa), errk(nkappa), wk(nkappa), essk(nkappa)
++    real(dp) :: s1, s2, staterr, twerr, r1, r2, b, c
++    real(dp) :: kstar, estar, ebar(nkappa), ejk(nkappa), th1(20000), th2(20000)
++    real(dp) :: m1, m2, se1, se2, g, senaive, seac, xk
++    integer  :: ik, ib_, j, nb, knear
++    logical  :: okfit
++
++    write(*,'(a)') '#'
++    write(*,'(a)') '# ===== MULTI-KAPPA CORRELATED ESTIMATOR (same configurations) ====='
++    write(*,'(a)') '#    kappa        E_c/N          +/-        ESS/N     <w>'
++    do ik = 1, nkappa
++       eck(ik) = (ck_wET(ik)/ck_wT(ik) - ecs)/nelec
++       s1 = 0.0_dp ; s2 = 0.0_dp
++       do ib_ = 1, cs_nb
++          s1 = s1 + ck_bl(ib_,ik) ; s2 = s2 + ck_bl(ib_,ik)**2
++       end do
++       twerr = 0.0_dp
++       if (cs_nb > 1) twerr = sqrt(max(s2/cs_nb-(s1/cs_nb)**2,0.0_dp)/real(cs_nb-1,dp))
++       staterr = 0.0_dp
++       if (cs_nb > 0) staterr = sqrt(sum(ck_twise(1:cs_nb,ik)**2))/real(cs_nb,dp)
++       if (cs_nb == 1) then ; errk(ik) = staterr
++       else                 ; errk(ik) = sqrt(staterr**2 + twerr**2) ; end if
++       essk(ik) = ck_wT(ik)**2/max(ck_w2T(ik),1.0e-300_dp)/max(cs_nT,1.0_dp)
++       write(*,'(a,f8.4,es16.6,es12.3,f10.5,f9.4)') '# ', ck_grid(ik), eck(ik), &
++            errk(ik), essk(ik), ck_wT(ik)/cs_nT
++       write(*,'(a,f10.5,3es16.7)') '#KSCAN ', ck_grid(ik), eck(ik), errk(ik), essk(ik)
++    end do
++
++    ! ---- weighted fit  E_c = b k + c k^2 ----
++    do ik = 1, nkappa
++       if (errk(ik) > 0.0_dp) then ; wk(ik) = 1.0_dp/errk(ik)**2
++       else                         ; wk(ik) = 1.0_dp ; end if
++    end do
++    call fit_parab(eck, wk, b, c, okfit)
++    if (.not. okfit .or. nkappa < 2) then
++       write(*,'(a)') '#   (fewer than 2 grid points or singular fit: no kappa* reported)'
++       return
++    end if
++    if (c <= 0.0_dp) then
++       write(*,'(a,2es13.4)') '#   WARNING: fitted curvature c <= 0 (b, c =', b, c
++       write(*,'(a)') '#   no minimum inside the ansatz; widen/shift the kappa grid.'
++       return
++    end if
++    kstar = -b/(2.0_dp*c) ; estar = -b*b/(4.0_dp*c)
++
++    ! ---- jackknife over blocks (block means of the ratio estimator) ----
++    nb = ck_gnb ; se1 = 0.0_dp ; se2 = 0.0_dp ; g = 1.0_dp
++    if (nb >= 3) then
++       do ik = 1, nkappa ; ebar(ik) = sum(ck_ball(1:nb,ik))/real(nb,dp) ; end do
++       do j = 1, nb
++          do ik = 1, nkappa
++             ejk(ik) = (ebar(ik)*real(nb,dp) - ck_ball(j,ik))/real(nb-1,dp)
++          end do
++          call fit_parab(ejk, wk, r1, r2, okfit)
++          if (.not. okfit .or. r2 <= 0.0_dp) then
++             th1(j) = kstar ; th2(j) = estar
++          else
++             th1(j) = -r1/(2.0_dp*r2) ; th2(j) = -r1*r1/(4.0_dp*r2)
++          end if
++       end do
++       m1 = sum(th1(1:nb))/nb ; m2 = sum(th2(1:nb))/nb
++       se1 = sqrt(real(nb-1,dp)/real(nb,dp)*sum((th1(1:nb)-m1)**2))
++       se2 = sqrt(real(nb-1,dp)/real(nb,dp)*sum((th2(1:nb)-m2)**2))
++       ! autocorrelation inflation from the grid point nearest kappa*
++       knear = 1
++       do ik = 2, nkappa
++          if (abs(ck_grid(ik)-kstar) < abs(ck_grid(knear)-kstar)) knear = ik
++       end do
++       xk = sum((ck_ball(1:nb,knear)-ebar(knear))**2)/real(nb-1,dp)
++       senaive = sqrt(xk/real(nb,dp))
++       seac    = autocorr_se(ck_ball(1:nb,knear), nb)
++       if (senaive > 0.0_dp) g = max(1.0_dp, (seac/senaive)**2)
++       se1 = se1*sqrt(g) ; se2 = se2*sqrt(g)
++    end if
++
++    write(*,'(a)') '#'
++    write(*,'(a,2es14.5)')  '#   fit  E_c/N = b k + c k^2 :  b, c = ', b, c
++    write(*,'(a,f10.4,a,f8.4)') '#   kappa*              = ', kstar, ' +/-', se1
++    write(*,'(a,es14.5,a,es11.3)') '#   E_c,el-ph /N (kappa*) = ', estar, ' +/- ', se2
++    write(*,'(a,f8.4,a,f8.4)') '#   E_c(kappa_run)/E_c(kappa*) = ', ec_run/estar, &
++         '   (parabola predicts', kappa_run*(2.0_dp*kstar-kappa_run)/kstar**2, ')'
++    write(*,'(a,i0,a,f6.2,a)') '#   (jackknife over ', nb, ' blocks, autocorrelation factor g = ', g, ')'
++    if (kstar < ck_grid(1) .or. kstar > ck_grid(nkappa)) write(*,'(a)') &
++         '#   WARNING: kappa* lies outside the grid -- extrapolated; shift the grid.'
++    write(*,'(a,5es16.7)') '#KOPT ', kstar, se1, estar, se2, g
++  end subroutine kappa_scan_report
++
++  !  weighted least squares for  y = b k + c k^2  on the kappa grid
++  subroutine fit_parab(y, w, b, c, ok)
++    real(dp), intent(in)  :: y(nkappa), w(nkappa)
++    real(dp), intent(out) :: b, c
++    logical,  intent(out) :: ok
++    real(dp) :: a11, a12, a22, r1, r2, det, k
++    integer  :: ik
++    a11 = 0.0_dp ; a12 = 0.0_dp ; a22 = 0.0_dp ; r1 = 0.0_dp ; r2 = 0.0_dp
++    do ik = 1, nkappa
++       k = ck_grid(ik)
++       a11 = a11 + w(ik)*k**2 ; a12 = a12 + w(ik)*k**3 ; a22 = a22 + w(ik)*k**4
++       r1  = r1  + w(ik)*k*y(ik) ; r2 = r2 + w(ik)*k**2*y(ik)
++    end do
++    det = a11*a22 - a12*a12
++    ok = (abs(det) > 1.0e-300_dp*max(a11*a22,1.0e-300_dp))
++    b = 0.0_dp ; c = 0.0_dp
++    if (.not. ok) return
++    b = ( a22*r1 - a12*r2)/det
++    c = (-a12*r1 + a11*r2)/det
++  end subroutine fit_parab
++
+   subroutine write_gr()
+     integer :: i, iu_
+     real(dp) :: r, vol, ideal
