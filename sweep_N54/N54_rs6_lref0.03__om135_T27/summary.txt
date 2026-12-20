@@ -1,0 +1,46 @@
+# per-twist table (mean over seeds)
+# twist   nseed   mean(Ec/N)        seed-SE
+      1       3 -1.5181633333e-06 1.903e-08
+      2       3 -1.4346833333e-06 1.738e-08
+      3       3 -1.5019666667e-06 1.540e-08
+      4       3 -1.4543533333e-06 5.543e-09
+      5       3 -1.4835900000e-06 3.844e-08
+      6       3 -1.5046133333e-06 1.672e-08
+      7       3 -1.5483366667e-06 1.423e-08
+      8       3 -1.4612133333e-06 2.875e-08
+      9       3 -1.4808333333e-06 3.160e-08
+     10       3 -1.5305766667e-06 2.606e-08
+     11       3 -1.4801100000e-06 1.534e-08
+     12       3 -1.5670233333e-06 5.386e-08
+     13       3 -1.4893733333e-06 4.118e-08
+     14       3 -1.4406200000e-06 1.708e-08
+     15       3 -1.5161166667e-06 1.880e-08
+     16       3 -1.5141100000e-06 2.210e-08
+     17       3 -1.4988066667e-06 1.605e-08
+     18       3 -1.4513066667e-06 5.563e-08
+     19       3 -1.4352166667e-06 3.772e-08
+     20       3 -1.4030666667e-06 4.350e-08
+     21       3 -1.4905733333e-06 3.976e-08
+     22       3 -1.4722133333e-06 1.657e-08
+     23       3 -1.4492233333e-06 4.447e-09
+     24       3 -1.4656400000e-06 3.678e-08
+     25       3 -1.4722633333e-06 2.140e-08
+     26       3 -1.4453900000e-06 1.004e-08
+     27       3 -1.5102033333e-06 6.477e-08
+
+# ---- E_c/N at the input kappa_ph (fixed kappa) ----
+#   workers            = 81
+#   base seeds         = 3
+#   completed twists   = 27
+#   MEAN               = -1.4822069136e-06
+#   SE (across seeds)  = 2.866e-09   <-- quote this
+#   WARNING: only 3 seeds; the SE itself is uncertain by ~50%
+#   twist-mean scatter = 3.772e-08  (diagnostic only: twist dependence, not an error)
+#   mean worker SE     = 5.685e-08
+#   within-seed twist sd / worker SE = 1.02
+#   seed      101: mean=-1.4774074074e-06  n=27
+#   seed      202: mean=-1.4873207407e-06  n=27
+#   seed      303: mean=-1.4818925926e-06  n=27
+
+# (no kappa grid in these runs: E_c is at the FIXED input kappa_ph and is not the
+#  variational minimum -- rerun with nkappa>0 to obtain E_c(kappa*).)

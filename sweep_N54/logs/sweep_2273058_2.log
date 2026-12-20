@@ -1,0 +1,374 @@
+
+Inactive Modules:
+  1) nano/8.1
+
+Due to MODULEPATH changes, the following have been reloaded:
+  1) ncurses/6.5
+
+The following have been reloaded with a version change:
+  1) GCCcore/13.3.0 => GCCcore/15.2.0
+
+
+The following have been reloaded with a version change:
+  1) ncurses/6.5 => ncurses/6.6
+
+Sat Nov 14 04:53:48 CST 2026 host=ac084 job=2357725 task=2
+2026-11-14 04:54:06 [task 2/10] host=ac084 cores=96 exe=/tmp/job.2357725/vmc_2357725_2/heg_pf_vmc work=/tmp/job.2357725/work_2357725_2 jobid=2357725
+2026-11-14 04:54:06 [task 2/10] 2340 grid points in this submission; this task owns 234 (12285 workers). New grid points stop starting 60 min before walltime.
+2026-11-14 05:14:29 [task 2/10] >>> N54_rs2.5_lref0.01__om117_T27  E_c/N = -8.318613e-07 +/- 9.59e-09
+2026-11-14 05:33:13 [task 2/10] progress: 100 workers returned (0 failed), 1 grid points done, 0.65 h elapsed
+2026-11-14 05:34:04 [task 2/10] >>> N54_rs2.5_lref0.01__om81_T27  E_c/N = -1.628864e-06 +/- 1.24e-08
+2026-11-14 05:52:47 [task 2/10] progress: 200 workers returned (0 failed), 2 grid points done, 0.98 h elapsed
+2026-11-14 05:53:30 [task 2/10] >>> N54_rs2.5_lref0.02__om36_T27  E_c/N = -2.642012e-05 +/- 6.35e-08
+2026-11-14 06:12:24 [task 2/10] progress: 300 workers returned (0 failed), 3 grid points done, 1.30 h elapsed
+2026-11-14 06:12:39 [task 2/10] >>> N54_rs2.5_lref0.03__om117_T27  E_c/N = -7.444266e-06 +/- 3.29e-08
+2026-11-14 06:32:04 [task 2/10] progress: 400 workers returned (0 failed), 4 grid points done, 1.63 h elapsed
+2026-11-14 06:35:06 [task 2/10] >>> N54_rs2.5_lref0.03__om81_T27  E_c/N = -1.457376e-05 +/- 4.61e-08
+2026-11-14 06:51:42 [task 2/10] >>> N54_rs2.5_lref0.04__om36_T27  E_c/N = -1.030816e-04 +/- 1.87e-07
+2026-11-14 06:51:42 [task 2/10] progress: 500 workers returned (0 failed), 6 grid points done, 1.96 h elapsed
+2026-11-14 06:53:34 [task 2/10] >>> N54_rs2.5_lref0.05__om117_T27  E_c/N = -2.058215e-05 +/- 6.27e-08
+2026-11-14 07:11:18 [task 2/10] progress: 600 workers returned (0 failed), 7 grid points done, 2.29 h elapsed
+2026-11-14 07:12:44 [task 2/10] >>> N54_rs2.5_lref0.05__om81_T27  E_c/N = -4.015535e-05 +/- 9.38e-08
+2026-11-14 07:30:54 [task 2/10] progress: 700 workers returned (0 failed), 8 grid points done, 2.61 h elapsed
+2026-11-14 07:32:09 [task 2/10] >>> N54_rs2.5_lref0__om36_T27  E_c/N = 1.085308e-14 +/- 1.37e-16
+2026-11-14 07:50:40 [task 2/10] progress: 800 workers returned (0 failed), 9 grid points done, 2.94 h elapsed
+2026-11-14 07:51:31 [task 2/10] >>> N54_rs2_lref0.01__om117_T27  E_c/N = -1.124045e-06 +/- 6.82e-09
+2026-11-14 08:10:29 [task 2/10] >>> N54_rs2_lref0.01__om81_T27  E_c/N = -2.157719e-06 +/- 9.04e-09
+2026-11-14 08:10:29 [task 2/10] progress: 900 workers returned (0 failed), 11 grid points done, 3.27 h elapsed
+2026-11-14 08:29:36 [task 2/10] >>> N54_rs2_lref0.02__om36_T27  E_c/N = -3.294939e-05 +/- 6.03e-08
+2026-11-14 08:30:25 [task 2/10] progress: 1000 workers returned (0 failed), 12 grid points done, 3.61 h elapsed
+2026-11-14 08:33:07 [task 2/10] >>> N54_rs2_lref0.03__om117_T27  E_c/N = -1.005994e-05 +/- 3.26e-08
+2026-11-14 08:50:31 [task 2/10] progress: 1100 workers returned (0 failed), 13 grid points done, 3.94 h elapsed
+2026-11-14 08:51:21 [task 2/10] >>> N54_rs2_lref0.03__om81_T27  E_c/N = -1.929737e-05 +/- 4.99e-08
+2026-11-14 09:10:24 [task 2/10] progress: 1200 workers returned (0 failed), 14 grid points done, 4.27 h elapsed
+2026-11-14 09:11:02 [task 2/10] >>> N54_rs2_lref0.04__om36_T27  E_c/N = -1.287211e-04 +/- 2.24e-07
+2026-11-14 09:30:18 [task 2/10] >>> N54_rs2_lref0.05__om117_T27  E_c/N = -2.781978e-05 +/- 7.60e-08
+2026-11-14 09:30:19 [task 2/10] progress: 1300 workers returned (0 failed), 16 grid points done, 4.60 h elapsed
+2026-11-14 09:50:13 [task 2/10] progress: 1400 workers returned (0 failed), 16 grid points done, 4.94 h elapsed
+2026-11-14 09:50:24 [task 2/10] >>> N54_rs2_lref0.05__om81_T27  E_c/N = -5.318900e-05 +/- 1.23e-07
+2026-11-14 10:08:00 [task 2/10] >>> N54_rs2_lref0__om36_T27  E_c/N = 2.589403e-15 +/- 1.36e-16
+2026-11-14 10:10:01 [task 2/10] progress: 1500 workers returned (0 failed), 18 grid points done, 5.27 h elapsed
+2026-11-14 10:29:47 [task 2/10] progress: 1600 workers returned (0 failed), 18 grid points done, 5.59 h elapsed
+2026-11-14 10:30:09 [task 2/10] >>> N54_rs3.5_lref0.01__om117_T27  E_c/N = -5.047669e-07 +/- 2.70e-09
+2026-11-14 10:30:26 [task 2/10] >>> N54_rs3.5_lref0.01__om81_T27  E_c/N = -1.015191e-06 +/- 3.97e-09
+2026-11-14 10:49:34 [task 2/10] progress: 1700 workers returned (0 failed), 20 grid points done, 5.92 h elapsed
+2026-11-14 10:50:02 [task 2/10] >>> N54_rs3.5_lref0.02__om36_T27  E_c/N = -1.780656e-05 +/- 3.55e-08
+2026-11-14 11:09:17 [task 2/10] progress: 1800 workers returned (0 failed), 21 grid points done, 6.25 h elapsed
+2026-11-14 11:09:34 [task 2/10] >>> N54_rs3.5_lref0.03__om117_T27  E_c/N = -4.541192e-06 +/- 1.41e-08
+2026-11-14 11:28:13 [task 2/10] >>> N54_rs3.5_lref0.03__om81_T27  E_c/N = -9.110055e-06 +/- 2.39e-08
+2026-11-14 11:29:06 [task 2/10] progress: 1900 workers returned (0 failed), 23 grid points done, 6.58 h elapsed
+2026-11-14 11:46:50 [task 2/10] >>> N54_rs3.5_lref0.04__om36_T27  E_c/N = -6.930427e-05 +/- 1.24e-07
+2026-11-14 11:48:52 [task 2/10] progress: 2000 workers returned (0 failed), 24 grid points done, 6.91 h elapsed
+2026-11-14 12:05:41 [task 2/10] >>> N54_rs3.5_lref0.05__om117_T27  E_c/N = -1.256608e-05 +/- 3.41e-08
+2026-11-14 12:08:46 [task 2/10] progress: 2100 workers returned (0 failed), 25 grid points done, 7.24 h elapsed
+2026-11-14 12:09:14 [task 2/10] >>> N54_rs3.5_lref0.05__om81_T27  E_c/N = -2.510158e-05 +/- 5.99e-08
+2026-11-14 12:28:23 [task 2/10] >>> N54_rs3.5_lref0__om36_T27  E_c/N = 4.210623e-15 +/- 3.83e-17
+2026-11-14 12:28:43 [task 2/10] progress: 2200 workers returned (0 failed), 27 grid points done, 7.58 h elapsed
+2026-11-14 12:47:52 [task 2/10] >>> N54_rs3_lref0.01__om117_T27  E_c/N = -6.423457e-07 +/- 6.20e-09
+2026-11-14 12:49:21 [task 2/10] progress: 2300 workers returned (0 failed), 28 grid points done, 7.92 h elapsed
+2026-11-14 13:06:59 [task 2/10] >>> N54_rs3_lref0.01__om81_T27  E_c/N = -1.276532e-06 +/- 8.22e-09
+2026-11-14 13:09:31 [task 2/10] progress: 2400 workers returned (0 failed), 29 grid points done, 8.26 h elapsed
+2026-11-14 13:25:31 [task 2/10] >>> N54_rs3_lref0.02__om36_T27  E_c/N = -2.158073e-05 +/- 4.96e-08
+2026-11-14 13:43:19 [task 2/10] progress: 2500 workers returned (0 failed), 30 grid points done, 8.82 h elapsed
+2026-11-14 13:44:08 [task 2/10] >>> N54_rs3_lref0.03__om117_T27  E_c/N = -5.739055e-06 +/- 2.28e-08
+2026-11-14 13:49:03 [task 2/10] >>> N54_rs3_lref0.03__om81_T27  E_c/N = -1.139478e-05 +/- 3.40e-08
+2026-11-14 14:03:06 [task 2/10] progress: 2600 workers returned (0 failed), 32 grid points done, 9.15 h elapsed
+2026-11-14 14:07:10 [task 2/10] >>> N54_rs3_lref0.04__om36_T27  E_c/N = -8.399672e-05 +/- 1.69e-07
+2026-11-14 14:23:02 [task 2/10] progress: 2700 workers returned (0 failed), 33 grid points done, 9.48 h elapsed
+2026-11-14 14:26:42 [task 2/10] >>> N54_rs3_lref0.05__om117_T27  E_c/N = -1.586026e-05 +/- 4.70e-08
+2026-11-14 14:43:09 [task 2/10] progress: 2800 workers returned (0 failed), 34 grid points done, 9.82 h elapsed
+2026-11-14 14:47:06 [task 2/10] >>> N54_rs3_lref0.05__om81_T27  E_c/N = -3.137135e-05 +/- 7.64e-08
+2026-11-14 15:03:14 [task 2/10] progress: 2900 workers returned (0 failed), 35 grid points done, 10.15 h elapsed
+2026-11-14 15:04:55 [task 2/10] >>> N54_rs3_lref0__om36_T27  E_c/N = 1.054281e-14 +/- 2.76e-17
+2026-11-14 15:23:08 [task 2/10] >>> N54_rs4.5_lref0.01__om117_T27  E_c/N = -3.409362e-07 +/- 3.36e-09
+2026-11-14 15:23:10 [task 2/10] progress: 3000 workers returned (0 failed), 37 grid points done, 10.48 h elapsed
+2026-11-14 15:42:48 [task 2/10] >>> N54_rs4.5_lref0.01__om81_T27  E_c/N = -6.951438e-07 +/- 4.60e-09
+2026-11-14 15:43:07 [task 2/10] progress: 3100 workers returned (0 failed), 38 grid points done, 10.82 h elapsed
+2026-11-14 15:45:56 [task 2/10] >>> N54_rs4.5_lref0.02__om36_T27  E_c/N = -1.271380e-05 +/- 3.10e-08
+2026-11-14 16:03:03 [task 2/10] progress: 3200 workers returned (0 failed), 39 grid points done, 11.15 h elapsed
+2026-11-14 16:05:20 [task 2/10] >>> N54_rs4.5_lref0.03__om117_T27  E_c/N = -3.071590e-06 +/- 1.17e-08
+2026-11-14 16:23:30 [task 2/10] progress: 3300 workers returned (0 failed), 40 grid points done, 11.49 h elapsed
+2026-11-14 16:25:26 [task 2/10] >>> N54_rs4.5_lref0.03__om81_T27  E_c/N = -6.239334e-06 +/- 1.78e-08
+2026-11-14 16:43:21 [task 2/10] progress: 3400 workers returned (0 failed), 41 grid points done, 11.82 h elapsed
+2026-11-14 16:43:39 [task 2/10] >>> N54_rs4.5_lref0.04__om36_T27  E_c/N = -4.937763e-05 +/- 9.51e-08
+2026-11-14 17:01:57 [task 2/10] >>> N54_rs4.5_lref0.05__om117_T27  E_c/N = -8.500803e-06 +/- 2.27e-08
+2026-11-14 17:03:13 [task 2/10] progress: 3500 workers returned (0 failed), 43 grid points done, 12.15 h elapsed
+2026-11-14 17:20:29 [task 2/10] >>> N54_rs4.5_lref0.05__om81_T27  E_c/N = -1.718665e-05 +/- 3.74e-08
+2026-11-14 17:23:05 [task 2/10] progress: 3600 workers returned (0 failed), 44 grid points done, 12.48 h elapsed
+2026-11-14 17:25:36 [task 2/10] >>> N54_rs4.5_lref0__om36_T27  E_c/N = 3.110857e-16 +/- 2.43e-17
+2026-11-14 17:43:04 [task 2/10] progress: 3700 workers returned (0 failed), 45 grid points done, 12.82 h elapsed
+2026-11-14 17:44:05 [task 2/10] >>> N54_rs4_lref0.01__om117_T27  E_c/N = -4.105617e-07 +/- 4.34e-09
+2026-11-14 18:02:54 [task 2/10] progress: 3800 workers returned (0 failed), 46 grid points done, 13.15 h elapsed
+2026-11-14 18:03:25 [task 2/10] >>> N54_rs4_lref0.01__om81_T27  E_c/N = -8.322810e-07 +/- 5.77e-09
+2026-11-14 18:22:20 [task 2/10] >>> N54_rs4_lref0.02__om36_T27  E_c/N = -1.494973e-05 +/- 4.32e-08
+2026-11-14 18:22:49 [task 2/10] progress: 3900 workers returned (0 failed), 48 grid points done, 13.48 h elapsed
+2026-11-14 18:42:42 [task 2/10] progress: 4000 workers returned (0 failed), 48 grid points done, 13.81 h elapsed
+2026-11-14 18:43:03 [task 2/10] >>> N54_rs4_lref0.03__om117_T27  E_c/N = -3.696779e-06 +/- 1.72e-08
+2026-11-14 18:59:22 [task 2/10] >>> N54_rs4_lref0.03__om81_T27  E_c/N = -7.469610e-06 +/- 2.72e-08
+2026-11-14 19:02:37 [task 2/10] progress: 4100 workers returned (0 failed), 50 grid points done, 14.14 h elapsed
+2026-11-14 19:18:00 [task 2/10] >>> N54_rs4_lref0.04__om36_T27  E_c/N = -5.811661e-05 +/- 1.46e-07
+2026-11-14 19:22:27 [task 2/10] progress: 4200 workers returned (0 failed), 51 grid points done, 14.47 h elapsed
+2026-11-14 19:24:10 [task 2/10] >>> N54_rs4_lref0.05__om117_T27  E_c/N = -1.023046e-05 +/- 3.72e-08
+2026-11-14 19:42:20 [task 2/10] progress: 4300 workers returned (0 failed), 52 grid points done, 14.80 h elapsed
+2026-11-14 19:42:41 [task 2/10] >>> N54_rs4_lref0.05__om81_T27  E_c/N = -2.057817e-05 +/- 6.37e-08
+2026-11-14 20:01:05 [task 2/10] >>> N54_rs4_lref0__om36_T27  E_c/N = 1.280082e-15 +/- 5.33e-18
+2026-11-14 20:02:05 [task 2/10] progress: 4400 workers returned (0 failed), 54 grid points done, 15.13 h elapsed
+2026-11-14 20:19:45 [task 2/10] >>> N54_rs5.5_lref0.01__om117_T27  E_c/N = -2.495437e-07 +/- 1.07e-09
+2026-11-14 20:22:01 [task 2/10] progress: 4500 workers returned (0 failed), 55 grid points done, 15.47 h elapsed
+2026-11-14 20:39:05 [task 2/10] >>> N54_rs5.5_lref0.01__om81_T27  E_c/N = -5.104289e-07 +/- 1.44e-09
+2026-11-14 20:42:11 [task 2/10] progress: 4600 workers returned (0 failed), 56 grid points done, 15.80 h elapsed
+2026-11-14 20:56:52 [task 2/10] >>> N54_rs5.5_lref0.02__om36_T27  E_c/N = -9.534041e-06 +/- 1.28e-08
+2026-11-14 21:02:14 [task 2/10] >>> N54_rs5.5_lref0.03__om117_T27  E_c/N = -2.236343e-06 +/- 3.87e-09
+2026-11-14 21:02:51 [task 2/10] progress: 4700 workers returned (0 failed), 58 grid points done, 16.15 h elapsed
+2026-11-14 21:22:04 [task 2/10] >>> N54_rs5.5_lref0.03__om81_T27  E_c/N = -4.568496e-06 +/- 6.57e-09
+2026-11-14 21:28:30 [task 2/10] progress: 4800 workers returned (0 failed), 59 grid points done, 16.57 h elapsed
+2026-11-14 21:40:39 [task 2/10] >>> N54_rs5.5_lref0.04__om36_T27  E_c/N = -3.697148e-05 +/- 5.18e-08
+2026-11-14 21:55:22 [task 2/10] progress: 4900 workers returned (0 failed), 60 grid points done, 17.02 h elapsed
+2026-11-14 21:58:51 [task 2/10] >>> N54_rs5.5_lref0.05__om117_T27  E_c/N = -6.182214e-06 +/- 8.95e-09
+2026-11-14 22:15:28 [task 2/10] progress: 5000 workers returned (0 failed), 61 grid points done, 17.36 h elapsed
+2026-11-14 22:17:06 [task 2/10] >>> N54_rs5.5_lref0.05__om81_T27  E_c/N = -1.257454e-05 +/- 1.72e-08
+2026-11-14 22:35:14 [task 2/10] progress: 5100 workers returned (0 failed), 62 grid points done, 17.69 h elapsed
+2026-11-14 22:35:41 [task 2/10] >>> N54_rs5.5_lref0__om36_T27  E_c/N = 6.012971e-15 +/- 1.55e-17
+2026-11-14 22:47:35 [task 2/10] >>> N54_rs5_lref0.01__om117_T27  E_c/N = -2.912450e-07 +/- 1.45e-09
+2026-11-14 22:55:19 [task 2/10] progress: 5200 workers returned (0 failed), 64 grid points done, 18.02 h elapsed
+2026-11-14 22:59:45 [task 2/10] >>> N54_rs5_lref0.01__om81_T27  E_c/N = -5.944948e-07 +/- 1.82e-09
+2026-11-14 23:15:25 [task 2/10] progress: 5300 workers returned (0 failed), 65 grid points done, 18.36 h elapsed
+2026-11-14 23:20:43 [task 2/10] >>> N54_rs5_lref0.02__om36_T27  E_c/N = -1.097676e-05 +/- 1.96e-08
+2026-11-14 23:35:15 [task 2/10] progress: 5400 workers returned (0 failed), 66 grid points done, 18.69 h elapsed
+2026-11-14 23:37:39 [task 2/10] >>> N54_rs5_lref0.03__om117_T27  E_c/N = -2.609240e-06 +/- 4.66e-09
+2026-11-14 23:55:12 [task 2/10] progress: 5500 workers returned (0 failed), 67 grid points done, 19.02 h elapsed
+2026-11-14 23:55:46 [task 2/10] >>> N54_rs5_lref0.03__om81_T27  E_c/N = -5.315839e-06 +/- 9.03e-09
+2026-11-15 00:15:07 [task 2/10] progress: 5600 workers returned (0 failed), 68 grid points done, 19.35 h elapsed
+2026-11-15 00:17:08 [task 2/10] >>> N54_rs5_lref0.04__om36_T27  E_c/N = -4.257266e-05 +/- 7.89e-08
+2026-11-15 00:33:23 [task 2/10] >>> N54_rs5_lref0.05__om117_T27  E_c/N = -7.212840e-06 +/- 1.20e-08
+2026-11-15 00:35:07 [task 2/10] progress: 5700 workers returned (0 failed), 70 grid points done, 19.68 h elapsed
+2026-11-15 00:39:33 [task 2/10] >>> N54_rs5_lref0.05__om81_T27  E_c/N = -1.463011e-05 +/- 2.59e-08
+2026-11-15 00:55:06 [task 2/10] progress: 5800 workers returned (0 failed), 71 grid points done, 20.02 h elapsed
+2026-11-15 00:57:47 [task 2/10] >>> N54_rs5_lref0__om36_T27  E_c/N = 6.778097e-15 +/- 5.79e-17
+2026-11-15 01:15:38 [task 2/10] progress: 5900 workers returned (0 failed), 72 grid points done, 20.36 h elapsed
+2026-11-15 01:17:31 [task 2/10] >>> N54_rs6.5_lref0.01__om117_T27  E_c/N = -1.884808e-07 +/- 1.75e-09
+2026-11-15 01:35:18 [task 2/10] >>> N54_rs6.5_lref0.01__om81_T27  E_c/N = -3.889898e-07 +/- 1.92e-09
+2026-11-15 01:35:48 [task 2/10] progress: 6000 workers returned (0 failed), 74 grid points done, 20.69 h elapsed
+2026-11-15 01:53:58 [task 2/10] >>> N54_rs6.5_lref0.02__om36_T27  E_c/N = -7.419129e-06 +/- 2.78e-09
+2026-11-15 01:55:48 [task 2/10] progress: 6100 workers returned (0 failed), 75 grid points done, 21.03 h elapsed
+2026-11-15 02:12:55 [task 2/10] >>> N54_rs6.5_lref0.03__om117_T27  E_c/N = -1.700752e-06 +/- 4.12e-09
+2026-11-15 02:15:44 [task 2/10] progress: 6200 workers returned (0 failed), 76 grid points done, 21.36 h elapsed
+2026-11-15 02:18:47 [task 2/10] >>> N54_rs6.5_lref0.03__om81_T27  E_c/N = -3.494708e-06 +/- 3.28e-09
+2026-11-15 02:35:42 [task 2/10] progress: 6300 workers returned (0 failed), 77 grid points done, 21.69 h elapsed
+2026-11-15 02:38:05 [task 2/10] >>> N54_rs6.5_lref0.04__om36_T27  E_c/N = -2.875254e-05 +/- 2.36e-08
+2026-11-15 02:55:50 [task 2/10] progress: 6400 workers returned (0 failed), 78 grid points done, 22.03 h elapsed
+2026-11-15 02:55:58 [task 2/10] >>> N54_rs6.5_lref0.05__om117_T27  E_c/N = -4.707810e-06 +/- 5.01e-09
+2026-11-15 03:14:33 [task 2/10] >>> N54_rs6.5_lref0.05__om81_T27  E_c/N = -9.624876e-06 +/- 1.91e-09
+2026-11-15 03:15:38 [task 2/10] progress: 6500 workers returned (0 failed), 80 grid points done, 22.36 h elapsed
+2026-11-15 03:32:26 [task 2/10] >>> N54_rs6.5_lref0__om36_T27  E_c/N = 4.618772e-15 +/- 5.93e-17
+2026-11-15 03:35:32 [task 2/10] progress: 6600 workers returned (0 failed), 81 grid points done, 22.69 h elapsed
+2026-11-15 03:51:06 [task 2/10] >>> N54_rs6_lref0.01__om117_T27  E_c/N = -2.215330e-07 +/- 1.59e-09
+2026-11-15 03:55:39 [task 2/10] progress: 6700 workers returned (0 failed), 82 grid points done, 23.03 h elapsed
+2026-11-15 04:09:43 [task 2/10] >>> N54_rs6_lref0.01__om81_T27  E_c/N = -4.513565e-07 +/- 1.59e-09
+2026-11-15 04:15:36 [task 2/10] progress: 6800 workers returned (0 failed), 83 grid points done, 23.36 h elapsed
+2026-11-15 04:16:14 [task 2/10] >>> N54_rs6_lref0.02__om36_T27  E_c/N = -8.419495e-06 +/- 1.53e-08
+2026-11-15 04:34:36 [task 2/10] >>> N54_rs6_lref0.03__om117_T27  E_c/N = -1.959967e-06 +/- 2.88e-09
+2026-11-15 04:35:43 [task 2/10] progress: 6900 workers returned (0 failed), 85 grid points done, 23.69 h elapsed
+2026-11-15 04:53:07 [task 2/10] >>> N54_rs6_lref0.03__om81_T27  E_c/N = -4.004812e-06 +/- 5.47e-09
+2026-11-15 04:55:57 [task 2/10] progress: 7000 workers returned (0 failed), 86 grid points done, 24.03 h elapsed
+2026-11-15 05:11:22 [task 2/10] >>> N54_rs6_lref0.04__om36_T27  E_c/N = -3.258294e-05 +/- 7.05e-08
+2026-11-15 05:16:10 [task 2/10] progress: 7100 workers returned (0 failed), 87 grid points done, 24.37 h elapsed
+2026-11-15 05:29:53 [task 2/10] >>> N54_rs6_lref0.05__om117_T27  E_c/N = -5.404018e-06 +/- 7.31e-09
+2026-11-15 05:44:06 [task 2/10] progress: 7200 workers returned (0 failed), 88 grid points done, 24.83 h elapsed
+2026-11-15 05:48:32 [task 2/10] >>> N54_rs6_lref0.05__om81_T27  E_c/N = -1.100300e-05 +/- 1.96e-08
+2026-11-15 05:55:27 [task 2/10] >>> N54_rs6_lref0__om36_T27  E_c/N = 5.397299e-15 +/- 4.72e-17
+2026-11-15 06:07:48 [task 2/10] progress: 7300 workers returned (0 failed), 90 grid points done, 25.23 h elapsed
+2026-11-15 06:13:46 [task 2/10] >>> N54_rs7.5_lref0.01__om117_T27  E_c/N = -1.525973e-07 +/- 2.46e-09
+2026-11-15 06:27:44 [task 2/10] progress: 7400 workers returned (0 failed), 91 grid points done, 25.56 h elapsed
+2026-11-15 06:32:09 [task 2/10] >>> N54_rs7.5_lref0.01__om81_T27  E_c/N = -3.131706e-07 +/- 3.40e-09
+2026-11-15 06:47:45 [task 2/10] progress: 7500 workers returned (0 failed), 92 grid points done, 25.89 h elapsed
+2026-11-15 06:50:24 [task 2/10] >>> N54_rs7.5_lref0.02__om36_T27  E_c/N = -5.968811e-06 +/- 1.92e-08
+2026-11-15 07:07:36 [task 2/10] progress: 7600 workers returned (0 failed), 93 grid points done, 26.23 h elapsed
+2026-11-15 07:08:42 [task 2/10] >>> N54_rs7.5_lref0.03__om117_T27  E_c/N = -1.355784e-06 +/- 8.24e-09
+2026-11-15 07:27:18 [task 2/10] >>> N54_rs7.5_lref0.03__om81_T27  E_c/N = -2.786056e-06 +/- 1.21e-08
+2026-11-15 07:27:27 [task 2/10] progress: 7700 workers returned (0 failed), 95 grid points done, 26.56 h elapsed
+2026-11-15 07:45:28 [task 2/10] >>> N54_rs7.5_lref0.04__om36_T27  E_c/N = -2.308170e-05 +/- 5.37e-08
+2026-11-15 07:47:32 [task 2/10] progress: 7800 workers returned (0 failed), 96 grid points done, 26.89 h elapsed
+2026-11-15 07:53:45 [task 2/10] >>> N54_rs7.5_lref0.05__om117_T27  E_c/N = -3.741157e-06 +/- 1.55e-08
+2026-11-15 08:07:29 [task 2/10] progress: 7900 workers returned (0 failed), 97 grid points done, 27.22 h elapsed
+2026-11-15 08:11:02 [task 2/10] >>> N54_rs7.5_lref0.05__om81_T27  E_c/N = -7.657399e-06 +/- 2.41e-08
+2026-11-15 08:27:19 [task 2/10] progress: 8000 workers returned (0 failed), 98 grid points done, 27.55 h elapsed
+2026-11-15 08:29:21 [task 2/10] >>> N54_rs7.5_lref0__om36_T27  E_c/N = 1.805597e-15 +/- 1.77e-17
+2026-11-15 08:47:26 [task 2/10] progress: 8100 workers returned (0 failed), 99 grid points done, 27.89 h elapsed
+2026-11-15 08:47:35 [task 2/10] >>> N54_rs7_lref0.01__om117_T27  E_c/N = -1.686372e-07 +/- 1.98e-09
+2026-11-15 09:06:03 [task 2/10] >>> N54_rs7_lref0.01__om81_T27  E_c/N = -3.473082e-07 +/- 2.55e-09
+2026-11-15 09:07:22 [task 2/10] progress: 8200 workers returned (0 failed), 101 grid points done, 28.22 h elapsed
+2026-11-15 09:24:43 [task 2/10] >>> N54_rs7_lref0.02__om36_T27  E_c/N = -6.635877e-06 +/- 1.65e-08
+2026-11-15 09:27:29 [task 2/10] progress: 8300 workers returned (0 failed), 102 grid points done, 28.56 h elapsed
+2026-11-15 09:32:06 [task 2/10] >>> N54_rs7_lref0.03__om117_T27  E_c/N = -1.513110e-06 +/- 5.46e-09
+2026-11-15 09:47:27 [task 2/10] progress: 8400 workers returned (0 failed), 103 grid points done, 28.89 h elapsed
+2026-11-15 09:50:10 [task 2/10] >>> N54_rs7_lref0.03__om81_T27  E_c/N = -3.110228e-06 +/- 8.25e-09
+2026-11-15 10:07:29 [task 2/10] progress: 8500 workers returned (0 failed), 104 grid points done, 29.22 h elapsed
+2026-11-15 10:08:18 [task 2/10] >>> N54_rs7_lref0.04__om36_T27  E_c/N = -2.569872e-05 +/- 5.83e-08
+2026-11-15 10:26:25 [task 2/10] >>> N54_rs7_lref0.05__om117_T27  E_c/N = -4.183613e-06 +/- 1.01e-08
+2026-11-15 10:27:43 [task 2/10] progress: 8600 workers returned (0 failed), 106 grid points done, 29.56 h elapsed
+2026-11-15 10:45:20 [task 2/10] >>> N54_rs7_lref0.05__om81_T27  E_c/N = -8.560060e-06 +/- 1.87e-08
+2026-11-15 10:48:06 [task 2/10] progress: 8700 workers returned (0 failed), 107 grid points done, 29.90 h elapsed
+2026-11-15 11:03:48 [task 2/10] >>> N54_rs7_lref0__om36_T27  E_c/N = 2.383502e-15 +/- 9.86e-18
+2026-11-15 11:08:09 [task 2/10] progress: 8800 workers returned (0 failed), 108 grid points done, 30.23 h elapsed
+2026-11-15 11:11:55 [task 2/10] >>> N54_rs8_lref0.01__om117_T27  E_c/N = -1.356962e-07 +/- 1.14e-09
+2026-11-15 11:28:12 [task 2/10] progress: 8900 workers returned (0 failed), 109 grid points done, 30.57 h elapsed
+2026-11-15 11:29:39 [task 2/10] >>> N54_rs8_lref0.01__om81_T27  E_c/N = -2.798237e-07 +/- 1.36e-09
+2026-11-15 11:47:23 [task 2/10] >>> N54_rs8_lref0.02__om36_T27  E_c/N = -5.385600e-06 +/- 3.45e-09
+2026-11-15 11:48:41 [task 2/10] progress: 9000 workers returned (0 failed), 111 grid points done, 30.91 h elapsed
+2026-11-15 12:05:32 [task 2/10] >>> N54_rs8_lref0.03__om117_T27  E_c/N = -1.214654e-06 +/- 3.07e-09
+2026-11-15 12:08:33 [task 2/10] progress: 9100 workers returned (0 failed), 112 grid points done, 31.24 h elapsed
+2026-11-15 12:23:50 [task 2/10] >>> N54_rs8_lref0.03__om81_T27  E_c/N = -2.501811e-06 +/- 3.44e-09
+2026-11-15 12:28:30 [task 2/10] progress: 9200 workers returned (0 failed), 113 grid points done, 31.57 h elapsed
+2026-11-15 12:42:38 [task 2/10] >>> N54_rs8_lref0.04__om36_T27  E_c/N = -2.083832e-05 +/- 7.55e-09
+2026-11-15 12:48:45 [task 2/10] progress: 9300 workers returned (0 failed), 114 grid points done, 31.91 h elapsed
+2026-11-15 13:00:52 [task 2/10] >>> N54_rs8_lref0.05__om117_T27  E_c/N = -3.356718e-06 +/- 4.58e-09
+2026-11-15 13:08:37 [task 2/10] >>> N54_rs8_lref0.05__om81_T27  E_c/N = -6.882767e-06 +/- 4.94e-09
+2026-11-15 13:08:55 [task 2/10] progress: 9400 workers returned (0 failed), 116 grid points done, 32.25 h elapsed
+2026-11-15 13:26:48 [task 2/10] >>> N54_rs8_lref0__om36_T27  E_c/N = 3.296860e-15 +/- 9.14e-18
+2026-11-15 13:29:32 [task 2/10] progress: 9500 workers returned (0 failed), 117 grid points done, 32.59 h elapsed
+2026-11-15 13:30:10 [task 2/10] >>> N54_rs2.5_lref0.01__om117_T8  E_c/N = -8.139774e-07 +/- 1.66e-08
+2026-11-15 13:41:59 [task 2/10] >>> N54_rs2.5_lref0.01__om81_T8  E_c/N = -1.606886e-06 +/- 2.29e-08
+2026-11-15 13:44:01 [task 2/10] >>> N54_rs2.5_lref0.02__om36_T8  E_c/N = -2.636851e-05 +/- 1.51e-07
+2026-11-15 13:46:38 [task 2/10] >>> N54_rs2.5_lref0.03__om117_T8  E_c/N = -7.395292e-06 +/- 6.62e-08
+2026-11-15 13:49:56 [task 2/10] >>> N54_rs2.5_lref0.03__om81_T8  E_c/N = -1.451762e-05 +/- 1.01e-07
+2026-11-15 13:59:23 [task 2/10] progress: 9600 workers returned (0 failed), 122 grid points done, 33.09 h elapsed
+2026-11-15 14:01:40 [task 2/10] >>> N54_rs2.5_lref0.04__om36_T8  E_c/N = -1.030409e-04 +/- 4.75e-07
+2026-11-15 14:03:31 [task 2/10] >>> N54_rs2.5_lref0.05__om117_T8  E_c/N = -2.050841e-05 +/- 1.38e-07
+2026-11-15 14:06:18 [task 2/10] >>> N54_rs2.5_lref0.05__om81_T8  E_c/N = -4.007837e-05 +/- 2.23e-07
+2026-11-15 14:09:40 [task 2/10] >>> N54_rs2.5_lref0__om36_T8  E_c/N = 1.023598e-14 +/- 1.59e-16
+2026-11-15 14:19:39 [task 2/10] progress: 9700 workers returned (0 failed), 126 grid points done, 33.43 h elapsed
+2026-11-15 14:21:21 [task 2/10] >>> N54_rs2_lref0.01__om117_T8  E_c/N = -1.107320e-06 +/- 3.10e-08
+2026-11-15 14:23:20 [task 2/10] >>> N54_rs2_lref0.01__om81_T8  E_c/N = -2.132552e-06 +/- 3.89e-08
+2026-11-15 14:25:48 [task 2/10] >>> N54_rs2_lref0.02__om36_T8  E_c/N = -3.286104e-05 +/- 1.36e-07
+2026-11-15 14:29:26 [task 2/10] >>> N54_rs2_lref0.03__om117_T8  E_c/N = -1.002226e-05 +/- 8.05e-08
+2026-11-15 14:39:55 [task 2/10] progress: 9800 workers returned (0 failed), 130 grid points done, 33.76 h elapsed
+2026-11-15 14:40:58 [task 2/10] >>> N54_rs2_lref0.03__om81_T8  E_c/N = -1.924630e-05 +/- 9.82e-08
+2026-11-15 14:43:05 [task 2/10] >>> N54_rs2_lref0.04__om36_T8  E_c/N = -1.286726e-04 +/- 3.30e-07
+2026-11-15 14:45:26 [task 2/10] >>> N54_rs2_lref0.05__om117_T8  E_c/N = -2.777787e-05 +/- 1.18e-07
+2026-11-15 14:49:09 [task 2/10] >>> N54_rs2_lref0.05__om81_T8  E_c/N = -5.314478e-05 +/- 1.50e-07
+2026-11-15 15:00:04 [task 2/10] progress: 9900 workers returned (0 failed), 134 grid points done, 34.10 h elapsed
+2026-11-15 15:01:49 [task 2/10] >>> N54_rs2_lref0__om36_T8  E_c/N = 8.843406e-15 +/- 1.01e-16
+2026-11-15 15:02:41 [task 2/10] >>> N54_rs3.5_lref0.01__om117_T8  E_c/N = -5.030884e-07 +/- 7.84e-09
+2026-11-15 15:05:22 [task 2/10] >>> N54_rs3.5_lref0.01__om81_T8  E_c/N = -1.013337e-06 +/- 1.17e-08
+2026-11-15 15:08:50 [task 2/10] >>> N54_rs3.5_lref0.02__om36_T8  E_c/N = -1.781720e-05 +/- 9.68e-08
+2026-11-15 15:19:59 [task 2/10] progress: 10000 workers returned (0 failed), 138 grid points done, 34.43 h elapsed
+2026-11-15 15:20:27 [task 2/10] >>> N54_rs3.5_lref0.03__om117_T8  E_c/N = -4.535742e-06 +/- 3.56e-08
+2026-11-15 15:22:16 [task 2/10] >>> N54_rs3.5_lref0.03__om81_T8  E_c/N = -9.105247e-06 +/- 5.90e-08
+2026-11-15 15:25:05 [task 2/10] >>> N54_rs3.5_lref0.04__om36_T8  E_c/N = -6.935870e-05 +/- 3.20e-07
+2026-11-15 15:28:32 [task 2/10] >>> N54_rs3.5_lref0.05__om117_T8  E_c/N = -1.255633e-05 +/- 7.93e-08
+2026-11-15 15:39:55 [task 2/10] progress: 10100 workers returned (0 failed), 142 grid points done, 34.76 h elapsed
+2026-11-15 15:40:11 [task 2/10] >>> N54_rs3.5_lref0.05__om81_T8  E_c/N = -2.509483e-05 +/- 1.38e-07
+2026-11-15 15:41:51 [task 2/10] >>> N54_rs3.5_lref0__om36_T8  E_c/N = 9.224442e-15 +/- 2.90e-16
+2026-11-15 15:44:53 [task 2/10] >>> N54_rs3_lref0.01__om117_T8  E_c/N = -6.409300e-07 +/- 6.69e-09
+2026-11-15 15:48:16 [task 2/10] >>> N54_rs3_lref0.01__om81_T8  E_c/N = -1.277620e-06 +/- 1.05e-08
+2026-11-15 15:59:55 [task 2/10] >>> N54_rs3_lref0.02__om36_T8  E_c/N = -2.163944e-05 +/- 9.71e-08
+2026-11-15 15:59:56 [task 2/10] progress: 10200 workers returned (0 failed), 147 grid points done, 35.10 h elapsed
+2026-11-15 16:01:36 [task 2/10] >>> N54_rs3_lref0.03__om117_T8  E_c/N = -5.742382e-06 +/- 3.66e-08
+2026-11-15 16:04:39 [task 2/10] >>> N54_rs3_lref0.03__om81_T8  E_c/N = -1.141310e-05 +/- 6.27e-08
+2026-11-15 16:08:02 [task 2/10] >>> N54_rs3_lref0.04__om36_T8  E_c/N = -8.419610e-05 +/- 3.44e-07
+2026-11-15 16:20:03 [task 2/10] >>> N54_rs3_lref0.05__om117_T8  E_c/N = -1.587835e-05 +/- 8.82e-08
+2026-11-15 16:20:08 [task 2/10] progress: 10300 workers returned (0 failed), 151 grid points done, 35.43 h elapsed
+2026-11-15 16:22:33 [task 2/10] >>> N54_rs3_lref0.05__om81_T8  E_c/N = -3.142665e-05 +/- 1.56e-07
+2026-11-15 16:24:16 [task 2/10] >>> N54_rs3_lref0__om36_T8  E_c/N = 9.772704e-15 +/- 1.63e-16
+2026-11-15 16:27:43 [task 2/10] >>> N54_rs4.5_lref0.01__om117_T8  E_c/N = -3.458544e-07 +/- 2.99e-09
+2026-11-15 16:39:25 [task 2/10] >>> N54_rs4.5_lref0.01__om81_T8  E_c/N = -7.018243e-07 +/- 3.24e-09
+2026-11-15 16:39:58 [task 2/10] progress: 10400 workers returned (0 failed), 155 grid points done, 35.76 h elapsed
+2026-11-15 16:41:06 [task 2/10] >>> N54_rs4.5_lref0.02__om36_T8  E_c/N = -1.277747e-05 +/- 1.04e-08
+2026-11-15 16:43:54 [task 2/10] >>> N54_rs4.5_lref0.03__om117_T8  E_c/N = -3.095469e-06 +/- 7.98e-09
+2026-11-15 16:49:06 [task 2/10] >>> N54_rs4.5_lref0.03__om81_T8  E_c/N = -6.278082e-06 +/- 7.84e-09
+2026-11-15 16:59:09 [task 2/10] >>> N54_rs4.5_lref0.04__om36_T8  E_c/N = -4.961658e-05 +/- 1.46e-08
+2026-11-15 16:59:53 [task 2/10] progress: 10500 workers returned (0 failed), 159 grid points done, 36.10 h elapsed
+2026-11-15 17:03:32 [task 2/10] >>> N54_rs4.5_lref0.05__om81_T8  E_c/N = -1.728180e-05 +/- 9.98e-09
+2026-11-15 17:04:35 [task 2/10] >>> N54_rs4.5_lref0.05__om117_T8  E_c/N = -8.555655e-06 +/- 1.17e-08
+2026-11-15 17:07:11 [task 2/10] >>> N54_rs4.5_lref0__om36_T8  E_c/N = 1.721531e-15 +/- 7.14e-17
+2026-11-15 17:18:46 [task 2/10] >>> N54_rs4_lref0.01__om117_T8  E_c/N = -4.091557e-07 +/- 4.00e-09
+2026-11-15 17:20:05 [task 2/10] progress: 10600 workers returned (0 failed), 163 grid points done, 36.43 h elapsed
+2026-11-15 17:20:48 [task 2/10] >>> N54_rs4_lref0.01__om81_T8  E_c/N = -8.308494e-07 +/- 4.48e-09
+2026-11-15 17:23:24 [task 2/10] >>> N54_rs4_lref0.02__om36_T8  E_c/N = -1.498790e-05 +/- 2.29e-08
+2026-11-15 17:27:00 [task 2/10] >>> N54_rs4_lref0.03__om117_T8  E_c/N = -3.703219e-06 +/- 9.90e-09
+2026-11-15 17:38:28 [task 2/10] >>> N54_rs4_lref0.03__om81_T8  E_c/N = -7.487102e-06 +/- 1.44e-08
+2026-11-15 17:40:28 [task 2/10] progress: 10700 workers returned (0 failed), 167 grid points done, 36.77 h elapsed
+2026-11-15 17:40:35 [task 2/10] >>> N54_rs4_lref0.04__om36_T8  E_c/N = -5.832338e-05 +/- 1.22e-07
+2026-11-15 17:43:04 [task 2/10] >>> N54_rs4_lref0.05__om117_T8  E_c/N = -1.025881e-05 +/- 2.22e-08
+2026-11-15 17:46:38 [task 2/10] >>> N54_rs4_lref0.05__om81_T8  E_c/N = -2.064306e-05 +/- 4.42e-08
+2026-11-15 17:58:06 [task 2/10] >>> N54_rs4_lref0__om36_T8  E_c/N = 5.293434e-15 +/- 6.65e-17
+2026-11-15 18:00:14 [task 2/10] >>> N54_rs5.5_lref0.01__om117_T8  E_c/N = -2.573953e-07 +/- 4.11e-09
+2026-11-15 18:00:22 [task 2/10] progress: 10800 workers returned (0 failed), 172 grid points done, 37.10 h elapsed
+2026-11-15 18:02:48 [task 2/10] >>> N54_rs5.5_lref0.01__om81_T8  E_c/N = -5.213894e-07 +/- 6.20e-09
+2026-11-15 18:06:14 [task 2/10] >>> N54_rs5.5_lref0.02__om36_T8  E_c/N = -9.607033e-06 +/- 6.33e-08
+2026-11-15 18:17:46 [task 2/10] >>> N54_rs5.5_lref0.03__om117_T8  E_c/N = -2.266631e-06 +/- 2.06e-08
+2026-11-15 18:19:50 [task 2/10] >>> N54_rs5.5_lref0.03__om81_T8  E_c/N = -4.614940e-06 +/- 3.56e-08
+2026-11-15 18:20:31 [task 2/10] progress: 10900 workers returned (0 failed), 176 grid points done, 37.44 h elapsed
+2026-11-15 18:22:35 [task 2/10] >>> N54_rs5.5_lref0.04__om36_T8  E_c/N = -3.719285e-05 +/- 2.24e-07
+2026-11-15 18:26:00 [task 2/10] >>> N54_rs5.5_lref0.05__om117_T8  E_c/N = -6.243774e-06 +/- 4.83e-08
+2026-11-15 18:37:23 [task 2/10] >>> N54_rs5.5_lref0.05__om81_T8  E_c/N = -1.267401e-05 +/- 8.75e-08
+2026-11-15 18:39:34 [task 2/10] >>> N54_rs5.5_lref0__om36_T8  E_c/N = 5.043978e-15 +/- 2.65e-17
+2026-11-15 18:40:24 [task 2/10] progress: 11000 workers returned (0 failed), 180 grid points done, 37.77 h elapsed
+2026-11-15 18:42:19 [task 2/10] >>> N54_rs5_lref0.01__om117_T8  E_c/N = -2.932231e-07 +/- 2.15e-09
+2026-11-15 18:45:38 [task 2/10] >>> N54_rs5_lref0.01__om81_T8  E_c/N = -5.979823e-07 +/- 3.01e-09
+2026-11-15 18:57:01 [task 2/10] >>> N54_rs5_lref0.02__om36_T8  E_c/N = -1.103531e-05 +/- 3.95e-08
+2026-11-15 18:59:14 [task 2/10] >>> N54_rs5_lref0.03__om117_T8  E_c/N = -2.624410e-06 +/- 8.47e-09
+2026-11-15 19:00:47 [task 2/10] progress: 11100 workers returned (0 failed), 184 grid points done, 38.11 h elapsed
+2026-11-15 19:02:43 [task 2/10] >>> N54_rs5_lref0.03__om81_T8  E_c/N = -5.345250e-06 +/- 1.79e-08
+2026-11-15 19:05:22 [task 2/10] >>> N54_rs5_lref0.04__om36_T8  E_c/N = -4.280241e-05 +/- 1.56e-07
+2026-11-15 19:16:39 [task 2/10] >>> N54_rs5_lref0.05__om117_T8  E_c/N = -7.253363e-06 +/- 2.36e-08
+2026-11-15 19:18:57 [task 2/10] >>> N54_rs5_lref0.05__om81_T8  E_c/N = -1.471006e-05 +/- 5.13e-08
+2026-11-15 19:20:40 [task 2/10] progress: 11200 workers returned (0 failed), 188 grid points done, 38.44 h elapsed
+2026-11-15 19:21:52 [task 2/10] >>> N54_rs5_lref0__om36_T8  E_c/N = 6.633925e-15 +/- 1.07e-16
+2026-11-15 19:25:07 [task 2/10] >>> N54_rs6.5_lref0.01__om117_T8  E_c/N = -1.878243e-07 +/- 4.31e-09
+2026-11-15 19:36:22 [task 2/10] >>> N54_rs6.5_lref0.01__om81_T8  E_c/N = -3.879771e-07 +/- 5.86e-09
+2026-11-15 19:38:29 [task 2/10] >>> N54_rs6.5_lref0.02__om36_T8  E_c/N = -7.411340e-06 +/- 4.44e-08
+2026-11-15 19:41:22 [task 2/10] progress: 11300 workers returned (0 failed), 192 grid points done, 38.79 h elapsed
+2026-11-15 19:41:28 [task 2/10] >>> N54_rs6.5_lref0.03__om117_T8  E_c/N = -1.698215e-06 +/- 1.84e-08
+2026-11-15 19:44:52 [task 2/10] >>> N54_rs6.5_lref0.03__om81_T8  E_c/N = -3.490491e-06 +/- 2.86e-08
+2026-11-15 19:56:07 [task 2/10] >>> N54_rs6.5_lref0.04__om36_T8  E_c/N = -2.873010e-05 +/- 1.52e-07
+2026-11-15 19:58:03 [task 2/10] >>> N54_rs6.5_lref0.05__om117_T8  E_c/N = -4.702654e-06 +/- 3.97e-08
+2026-11-15 20:01:13 [task 2/10] >>> N54_rs6.5_lref0.05__om81_T8  E_c/N = -9.615958e-06 +/- 6.58e-08
+2026-11-15 20:01:30 [task 2/10] progress: 11400 workers returned (0 failed), 197 grid points done, 39.12 h elapsed
+2026-11-15 20:04:35 [task 2/10] >>> N54_rs6.5_lref0__om36_T8  E_c/N = 4.046145e-15 +/- 2.96e-17
+2026-11-15 20:15:51 [task 2/10] >>> N54_rs6_lref0.01__om117_T8  E_c/N = -2.233631e-07 +/- 3.01e-09
+2026-11-15 20:17:39 [task 2/10] >>> N54_rs6_lref0.01__om81_T8  E_c/N = -4.543188e-07 +/- 4.77e-09
+2026-11-15 20:20:59 [task 2/10] >>> N54_rs6_lref0.02__om36_T8  E_c/N = -8.455043e-06 +/- 5.37e-08
+2026-11-15 20:21:31 [task 2/10] progress: 11500 workers returned (0 failed), 201 grid points done, 39.46 h elapsed
+2026-11-15 20:24:21 [task 2/10] >>> N54_rs6_lref0.03__om117_T8  E_c/N = -1.970464e-06 +/- 1.66e-08
+2026-11-15 20:35:43 [task 2/10] >>> N54_rs6_lref0.03__om81_T8  E_c/N = -4.023879e-06 +/- 2.96e-08
+2026-11-15 20:37:23 [task 2/10] >>> N54_rs6_lref0.04__om36_T8  E_c/N = -3.271288e-05 +/- 1.93e-07
+2026-11-15 20:40:40 [task 2/10] >>> N54_rs6_lref0.05__om117_T8  E_c/N = -5.429773e-06 +/- 4.01e-08
+2026-11-15 20:41:32 [task 2/10] progress: 11600 workers returned (0 failed), 205 grid points done, 39.79 h elapsed
+2026-11-15 20:44:04 [task 2/10] >>> N54_rs6_lref0.05__om81_T8  E_c/N = -1.105139e-05 +/- 7.44e-08
+2026-11-15 20:55:18 [task 2/10] >>> N54_rs6_lref0__om36_T8  E_c/N = 5.094690e-15 +/- 8.65e-17
+2026-11-15 20:57:09 [task 2/10] >>> N54_rs7.5_lref0.01__om117_T8  E_c/N = -1.531007e-07 +/- 6.29e-09
+2026-11-15 21:00:23 [task 2/10] >>> N54_rs7.5_lref0.01__om81_T8  E_c/N = -3.141603e-07 +/- 8.30e-09
+2026-11-15 21:01:49 [task 2/10] progress: 11700 workers returned (0 failed), 209 grid points done, 40.13 h elapsed
+2026-11-15 21:03:51 [task 2/10] >>> N54_rs7.5_lref0.02__om36_T8  E_c/N = -5.984142e-06 +/- 4.41e-08
+2026-11-15 21:14:54 [task 2/10] >>> N54_rs7.5_lref0.03__om117_T8  E_c/N = -1.359822e-06 +/- 2.18e-08
+2026-11-15 21:16:55 [task 2/10] >>> N54_rs7.5_lref0.03__om81_T8  E_c/N = -2.794085e-06 +/- 3.10e-08
+2026-11-15 21:19:53 [task 2/10] >>> N54_rs7.5_lref0.04__om36_T8  E_c/N = -2.313981e-05 +/- 1.25e-07
+2026-11-15 21:22:49 [task 2/10] progress: 11800 workers returned (0 failed), 213 grid points done, 40.48 h elapsed
+2026-11-15 21:23:33 [task 2/10] >>> N54_rs7.5_lref0.05__om117_T8  E_c/N = -3.752060e-06 +/- 4.14e-08
+2026-11-15 21:34:34 [task 2/10] >>> N54_rs7.5_lref0.05__om81_T8  E_c/N = -7.679037e-06 +/- 6.20e-08
+2026-11-15 21:36:28 [task 2/10] >>> N54_rs7.5_lref0__om36_T8  E_c/N = 4.246261e-15 +/- 3.06e-17
+2026-11-15 21:39:36 [task 2/10] >>> N54_rs7_lref0.01__om117_T8  E_c/N = -1.625973e-07 +/- 4.57e-09
+2026-11-15 21:42:50 [task 2/10] progress: 11900 workers returned (0 failed), 217 grid points done, 40.81 h elapsed
+2026-11-15 21:43:21 [task 2/10] >>> N54_rs7_lref0.01__om81_T8  E_c/N = -3.398579e-07 +/- 6.53e-09
+2026-11-15 21:54:15 [task 2/10] >>> N54_rs7_lref0.02__om36_T8  E_c/N = -6.624190e-06 +/- 4.83e-08
+2026-11-15 21:56:13 [task 2/10] >>> N54_rs7_lref0.03__om117_T8  E_c/N = -1.498307e-06 +/- 1.80e-08
+2026-11-15 21:59:11 [task 2/10] >>> N54_rs7_lref0.03__om81_T8  E_c/N = -3.094687e-06 +/- 2.85e-08
+2026-11-15 22:05:13 [task 2/10] >>> N54_rs7_lref0.04__om36_T8  E_c/N = -2.571664e-05 +/- 1.49e-07
+2026-11-15 22:10:28 [task 2/10] progress: 12000 workers returned (0 failed), 222 grid points done, 41.27 h elapsed
+2026-11-15 22:13:48 [task 2/10] >>> N54_rs7_lref0.05__om117_T8  E_c/N = -4.164443e-06 +/- 3.72e-08
+2026-11-15 22:15:55 [task 2/10] >>> N54_rs7_lref0.05__om81_T8  E_c/N = -8.545360e-06 +/- 6.20e-08
+2026-11-15 22:18:46 [task 2/10] >>> N54_rs7_lref0__om36_T8  E_c/N = 4.727357e-15 +/- 5.02e-17
+2026-11-15 22:24:57 [task 2/10] >>> N54_rs8_lref0.01__om117_T8  E_c/N = -1.340883e-07 +/- 1.71e-09
+2026-11-15 22:31:43 [task 2/10] progress: 12100 workers returned (0 failed), 226 grid points done, 41.63 h elapsed
+2026-11-15 22:33:33 [task 2/10] >>> N54_rs8_lref0.01__om81_T8  E_c/N = -2.777792e-07 +/- 2.33e-09
+2026-11-15 22:35:34 [task 2/10] >>> N54_rs8_lref0.02__om36_T8  E_c/N = -5.382255e-06 +/- 1.79e-08
+2026-11-15 22:38:26 [task 2/10] >>> N54_rs8_lref0.03__om117_T8  E_c/N = -1.210450e-06 +/- 7.27e-09
+2026-11-15 22:44:41 [task 2/10] >>> N54_rs8_lref0.03__om81_T8  E_c/N = -2.497088e-06 +/- 1.13e-08
+2026-11-15 22:51:53 [task 2/10] progress: 12200 workers returned (0 failed), 230 grid points done, 41.96 h elapsed
+2026-11-15 22:53:02 [task 2/10] >>> N54_rs8_lref0.04__om36_T8  E_c/N = -2.084327e-05 +/- 6.11e-08
+2026-11-15 22:54:43 [task 2/10] >>> N54_rs8_lref0.05__om117_T8  E_c/N = -3.350742e-06 +/- 1.57e-08
+2026-11-15 22:57:07 [task 2/10] >>> N54_rs8_lref0.05__om81_T8  E_c/N = -6.877217e-06 +/- 2.60e-08
+2026-11-15 23:01:55 [task 2/10] >>> N54_rs8_lref0__om36_T8  E_c/N = 3.858368e-15 +/- 4.06e-17
+2026-11-15 23:01:55 [task 2/10] task finished: 234 grid points completed, 12285 workers run, 0 failed, 42.13 h

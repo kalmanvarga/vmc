@@ -1,0 +1,392 @@
+
+Inactive Modules:
+  1) nano/8.1
+
+Due to MODULEPATH changes, the following have been reloaded:
+  1) ncurses/6.5
+
+The following have been reloaded with a version change:
+  1) GCCcore/13.3.0 => GCCcore/15.2.0
+
+
+The following have been reloaded with a version change:
+  1) ncurses/6.5 => ncurses/6.6
+
+Sun Nov 15 21:18:52 CST 2026 host=ac102 job=2364955 task=0
+2026-11-15 21:19:06 [task 0/10] host=ac102 cores=96 exe=/tmp/job.2364955/vmc_2364955_0/heg_pf_vmc work=/tmp/job.2364955/work_2364955_0 jobid=2364955
+2026-11-15 21:19:06 [task 0/10] 2340 grid points in this submission; this task owns 234 (12285 workers). New grid points stop starting 60 min before walltime.
+2026-11-15 21:29:12 [task 0/10] >>> N32_rs2.5_lref0.01__om09_T27  E_c/N = -7.083942e-05 +/- 5.12e-07
+2026-11-15 21:38:49 [task 0/10] progress: 100 workers returned (0 failed), 1 grid points done, 0.33 h elapsed
+2026-11-15 21:38:58 [task 0/10] >>> N32_rs2.5_lref0.01__om63_T27  E_c/N = -4.004059e-06 +/- 7.13e-08
+2026-11-15 21:48:40 [task 0/10] progress: 200 workers returned (0 failed), 2 grid points done, 0.49 h elapsed
+2026-11-15 21:48:49 [task 0/10] >>> N32_rs2.5_lref0.02__om18_T27  E_c/N = -1.099646e-04 +/- 5.71e-07
+2026-11-15 21:58:32 [task 0/10] progress: 300 workers returned (0 failed), 3 grid points done, 0.66 h elapsed
+2026-11-15 21:58:36 [task 0/10] >>> N32_rs2.5_lref0.03__om09_T27  E_c/N = -5.290601e-04 +/- 2.39e-06
+2026-11-15 22:08:23 [task 0/10] progress: 400 workers returned (0 failed), 4 grid points done, 0.82 h elapsed
+2026-11-15 22:08:28 [task 0/10] >>> N32_rs2.5_lref0.03__om63_T27  E_c/N = -3.495707e-05 +/- 1.79e-07
+2026-11-15 22:18:18 [task 0/10] >>> N32_rs2.5_lref0.04__om18_T27  E_c/N = -4.041856e-04 +/- 1.67e-06
+2026-11-15 22:18:18 [task 0/10] progress: 500 workers returned (0 failed), 6 grid points done, 0.99 h elapsed
+2026-11-15 22:21:22 [task 0/10] >>> N32_rs2.5_lref0.05__om09_T27  E_c/N = -1.125985e-03 +/- 5.00e-06
+2026-11-15 22:28:07 [task 0/10] progress: 600 workers returned (0 failed), 7 grid points done, 1.15 h elapsed
+2026-11-15 22:28:36 [task 0/10] >>> N32_rs2.5_lref0.05__om63_T27  E_c/N = -9.546195e-05 +/- 3.15e-07
+2026-11-15 22:37:59 [task 0/10] progress: 700 workers returned (0 failed), 8 grid points done, 1.31 h elapsed
+2026-11-15 22:38:17 [task 0/10] >>> N32_rs2.5_lref0__om18_T27  E_c/N = 1.552941e-15 +/- 9.33e-17
+2026-11-15 22:47:52 [task 0/10] progress: 800 workers returned (0 failed), 9 grid points done, 1.48 h elapsed
+2026-11-15 22:47:57 [task 0/10] >>> N32_rs2_lref0.01__om09_T27  E_c/N = -7.349999e-05 +/- 5.82e-07
+2026-11-15 22:57:48 [task 0/10] >>> N32_rs2_lref0.01__om63_T27  E_c/N = -4.693670e-06 +/- 1.16e-07
+2026-11-15 22:57:48 [task 0/10] progress: 900 workers returned (0 failed), 11 grid points done, 1.64 h elapsed
+2026-11-15 23:07:38 [task 0/10] >>> N32_rs2_lref0.02__om18_T27  E_c/N = -1.209022e-04 +/- 7.36e-07
+2026-11-15 23:07:38 [task 0/10] progress: 1000 workers returned (0 failed), 12 grid points done, 1.81 h elapsed
+2026-11-15 23:10:04 [task 0/10] >>> N32_rs2_lref0.03__om09_T27  E_c/N = -5.576265e-04 +/- 2.08e-06
+2026-11-15 23:17:29 [task 0/10] progress: 1100 workers returned (0 failed), 13 grid points done, 1.97 h elapsed
+2026-11-15 23:18:43 [task 0/10] >>> N32_rs2_lref0.03__om63_T27  E_c/N = -4.247771e-05 +/- 3.96e-07
+2026-11-15 23:27:23 [task 0/10] progress: 1200 workers returned (0 failed), 14 grid points done, 2.14 h elapsed
+2026-11-15 23:27:35 [task 0/10] >>> N32_rs2_lref0.04__om18_T27  E_c/N = -4.485734e-04 +/- 1.75e-06
+2026-11-15 23:37:15 [task 0/10] progress: 1300 workers returned (0 failed), 15 grid points done, 2.30 h elapsed
+2026-11-15 23:37:19 [task 0/10] >>> N32_rs2_lref0.05__om09_T27  E_c/N = -1.203611e-03 +/- 3.62e-06
+2026-11-15 23:47:09 [task 0/10] >>> N32_rs2_lref0.05__om63_T27  E_c/N = -1.169172e-04 +/- 7.38e-07
+2026-11-15 23:47:09 [task 0/10] progress: 1400 workers returned (0 failed), 17 grid points done, 2.47 h elapsed
+2026-11-15 23:57:00 [task 0/10] >>> N32_rs2_lref0__om18_T27  E_c/N = 2.188920e-15 +/- 6.78e-17
+2026-11-15 23:57:01 [task 0/10] progress: 1500 workers returned (0 failed), 18 grid points done, 2.63 h elapsed
+2026-11-16 00:06:47 [task 0/10] >>> N32_rs3.5_lref0.01__om09_T27  E_c/N = -6.154883e-05 +/- 4.01e-07
+2026-11-16 00:06:54 [task 0/10] progress: 1600 workers returned (0 failed), 19 grid points done, 2.80 h elapsed
+2026-11-16 00:07:01 [task 0/10] >>> N32_rs3.5_lref0.01__om63_T27  E_c/N = -2.637630e-06 +/- 1.03e-07
+2026-11-16 00:16:46 [task 0/10] progress: 1700 workers returned (0 failed), 20 grid points done, 2.96 h elapsed
+2026-11-16 00:17:00 [task 0/10] >>> N32_rs3.5_lref0.02__om18_T27  E_c/N = -8.694941e-05 +/- 5.74e-07
+2026-11-16 00:26:40 [task 0/10] progress: 1800 workers returned (0 failed), 21 grid points done, 3.13 h elapsed
+2026-11-16 00:27:47 [task 0/10] >>> N32_rs3.5_lref0.03__om09_T27  E_c/N = -4.534886e-04 +/- 1.57e-06
+2026-11-16 00:36:33 [task 0/10] >>> N32_rs3.5_lref0.03__om63_T27  E_c/N = -2.355034e-05 +/- 3.50e-07
+2026-11-16 00:36:34 [task 0/10] progress: 1900 workers returned (0 failed), 23 grid points done, 3.29 h elapsed
+2026-11-16 00:46:17 [task 0/10] >>> N32_rs3.5_lref0.04__om18_T27  E_c/N = -3.173867e-04 +/- 1.41e-06
+2026-11-16 00:46:27 [task 0/10] progress: 2000 workers returned (0 failed), 24 grid points done, 3.46 h elapsed
+2026-11-16 00:56:04 [task 0/10] >>> N32_rs3.5_lref0.05__om09_T27  E_c/N = -9.413406e-04 +/- 2.97e-06
+2026-11-16 00:56:20 [task 0/10] progress: 2100 workers returned (0 failed), 25 grid points done, 3.62 h elapsed
+2026-11-16 00:56:27 [task 0/10] >>> N32_rs3.5_lref0.05__om63_T27  E_c/N = -6.454330e-05 +/- 6.50e-07
+2026-11-16 01:06:14 [task 0/10] progress: 2200 workers returned (0 failed), 26 grid points done, 3.79 h elapsed
+2026-11-16 01:06:55 [task 0/10] >>> N32_rs3.5_lref0__om18_T27  E_c/N = 3.051743e-15 +/- 3.87e-17
+2026-11-16 01:16:04 [task 0/10] >>> N32_rs3_lref0.01__om09_T27  E_c/N = -6.555490e-05 +/- 9.72e-08
+2026-11-16 01:16:35 [task 0/10] progress: 2300 workers returned (0 failed), 28 grid points done, 3.96 h elapsed
+2026-11-16 01:25:51 [task 0/10] >>> N32_rs3_lref0.01__om63_T27  E_c/N = -3.121555e-06 +/- 4.67e-09
+2026-11-16 01:28:48 [task 0/10] progress: 2400 workers returned (0 failed), 29 grid points done, 4.16 h elapsed
+2026-11-16 01:35:39 [task 0/10] >>> N32_rs3_lref0.02__om18_T27  E_c/N = -9.698568e-05 +/- 1.59e-07
+2026-11-16 01:45:15 [task 0/10] progress: 2500 workers returned (0 failed), 30 grid points done, 4.44 h elapsed
+2026-11-16 01:45:25 [task 0/10] >>> N32_rs3_lref0.03__om09_T27  E_c/N = -4.883405e-04 +/- 9.79e-07
+2026-11-16 01:48:32 [task 0/10] >>> N32_rs3_lref0.03__om63_T27  E_c/N = -2.807982e-05 +/- 5.64e-08
+2026-11-16 01:55:09 [task 0/10] progress: 2600 workers returned (0 failed), 32 grid points done, 4.60 h elapsed
+2026-11-16 01:55:39 [task 0/10] >>> N32_rs3_lref0.04__om18_T27  E_c/N = -3.560502e-04 +/- 7.52e-07
+2026-11-16 02:05:02 [task 0/10] progress: 2700 workers returned (0 failed), 33 grid points done, 4.77 h elapsed
+2026-11-16 02:05:43 [task 0/10] >>> N32_rs3_lref0.05__om09_T27  E_c/N = -1.027042e-03 +/- 2.25e-06
+2026-11-16 02:14:55 [task 0/10] progress: 2800 workers returned (0 failed), 34 grid points done, 4.93 h elapsed
+2026-11-16 02:15:18 [task 0/10] >>> N32_rs3_lref0.05__om63_T27  E_c/N = -7.710390e-05 +/- 1.76e-07
+2026-11-16 02:24:49 [task 0/10] progress: 2900 workers returned (0 failed), 35 grid points done, 5.10 h elapsed
+2026-11-16 02:25:02 [task 0/10] >>> N32_rs3_lref0__om18_T27  E_c/N = 3.295032e-15 +/- 3.44e-17
+2026-11-16 02:34:46 [task 0/10] >>> N32_rs4.5_lref0.01__om09_T27  E_c/N = -5.219722e-05 +/- 3.31e-07
+2026-11-16 02:34:46 [task 0/10] progress: 3000 workers returned (0 failed), 37 grid points done, 5.26 h elapsed
+2026-11-16 02:44:33 [task 0/10] >>> N32_rs4.5_lref0.01__om63_T27  E_c/N = -1.953766e-06 +/- 5.50e-08
+2026-11-16 02:44:36 [task 0/10] progress: 3100 workers returned (0 failed), 38 grid points done, 5.42 h elapsed
+2026-11-16 02:45:00 [task 0/10] >>> N32_rs4.5_lref0.02__om18_T27  E_c/N = -6.883315e-05 +/- 4.02e-07
+2026-11-16 02:54:29 [task 0/10] progress: 3200 workers returned (0 failed), 39 grid points done, 5.59 h elapsed
+2026-11-16 02:54:47 [task 0/10] >>> N32_rs4.5_lref0.03__om09_T27  E_c/N = -3.790220e-04 +/- 1.46e-06
+2026-11-16 03:04:22 [task 0/10] progress: 3300 workers returned (0 failed), 40 grid points done, 5.75 h elapsed
+2026-11-16 03:04:34 [task 0/10] >>> N32_rs4.5_lref0.03__om63_T27  E_c/N = -1.711488e-05 +/- 1.90e-07
+2026-11-16 03:14:15 [task 0/10] progress: 3400 workers returned (0 failed), 41 grid points done, 5.92 h elapsed
+2026-11-16 03:14:20 [task 0/10] >>> N32_rs4.5_lref0.04__om18_T27  E_c/N = -2.492754e-04 +/- 1.05e-06
+2026-11-16 03:24:11 [task 0/10] >>> N32_rs4.5_lref0.05__om09_T27  E_c/N = -7.687737e-04 +/- 2.71e-06
+2026-11-16 03:24:11 [task 0/10] progress: 3500 workers returned (0 failed), 43 grid points done, 6.08 h elapsed
+2026-11-16 03:33:55 [task 0/10] >>> N32_rs4.5_lref0.05__om63_T27  E_c/N = -4.669727e-05 +/- 3.59e-07
+2026-11-16 03:34:01 [task 0/10] progress: 3600 workers returned (0 failed), 44 grid points done, 6.25 h elapsed
+2026-11-16 03:35:53 [task 0/10] >>> N32_rs4.5_lref0__om18_T27  E_c/N = 2.303370e-15 +/- 5.75e-17
+2026-11-16 03:43:54 [task 0/10] progress: 3700 workers returned (0 failed), 45 grid points done, 6.41 h elapsed
+2026-11-16 03:44:11 [task 0/10] >>> N32_rs4_lref0.01__om09_T27  E_c/N = -5.602413e-05 +/- 1.32e-07
+2026-11-16 03:53:47 [task 0/10] progress: 3800 workers returned (0 failed), 46 grid points done, 6.58 h elapsed
+2026-11-16 03:53:54 [task 0/10] >>> N32_rs4_lref0.01__om63_T27  E_c/N = -2.179722e-06 +/- 1.43e-08
+2026-11-16 04:03:41 [task 0/10] >>> N32_rs4_lref0.02__om18_T27  E_c/N = -7.643465e-05 +/- 1.09e-07
+2026-11-16 04:03:41 [task 0/10] progress: 3900 workers returned (0 failed), 48 grid points done, 6.74 h elapsed
+2026-11-16 04:13:28 [task 0/10] >>> N32_rs4_lref0.03__om09_T27  E_c/N = -4.118085e-04 +/- 6.59e-07
+2026-11-16 04:13:32 [task 0/10] progress: 4000 workers returned (0 failed), 49 grid points done, 6.91 h elapsed
+2026-11-16 04:23:15 [task 0/10] >>> N32_rs4_lref0.03__om63_T27  E_c/N = -1.964750e-05 +/- 4.51e-08
+2026-11-16 04:23:24 [task 0/10] progress: 4100 workers returned (0 failed), 50 grid points done, 7.07 h elapsed
+2026-11-16 04:32:58 [task 0/10] >>> N32_rs4_lref0.04__om18_T27  E_c/N = -2.786055e-04 +/- 4.27e-07
+2026-11-16 04:33:18 [task 0/10] progress: 4200 workers returned (0 failed), 51 grid points done, 7.24 h elapsed
+2026-11-16 04:33:33 [task 0/10] >>> N32_rs4_lref0.05__om09_T27  E_c/N = -8.454001e-04 +/- 1.35e-06
+2026-11-16 04:45:36 [task 0/10] progress: 4300 workers returned (0 failed), 52 grid points done, 7.44 h elapsed
+2026-11-16 04:45:36 [task 0/10] FAIL N32_rs4_lref0.05__om63_T27 twist=27 seed=101: exit 2
+2026-11-16 04:45:36 [task 0/10] FAIL N32_rs4_lref0.05__om63_T27 twist=17 seed=101: exit 2
+2026-11-16 04:45:36 [task 0/10] FAIL N32_rs4_lref0__om18_T27 twist=5 seed=202: exit 2
+2026-11-16 04:45:37 [task 0/10] FAIL N32_rs4_lref0.05__om63_T27 twist=22 seed=303: exit 2
+2026-11-16 04:45:37 [task 0/10] FAIL N32_rs4_lref0__om18_T27 twist=1 seed=202: exit 2
+2026-11-16 04:45:37 [task 0/10] FAIL N32_rs4_lref0.05__om63_T27 twist=25 seed=303: exit 2
+2026-11-16 04:45:37 [task 0/10] FAIL N32_rs4_lref0.05__om63_T27 twist=24 seed=202: exit 2
+2026-11-16 04:45:37 [task 0/10] FAIL N32_rs4_lref0.05__om63_T27 twist=26 seed=101: exit 2
+2026-11-16 04:45:37 [task 0/10] N32_rs4_lref0.05__om63_T27: 6 worker(s) failed; grid point left pending
+2026-11-16 04:55:29 [task 0/10] progress: 4400 workers returned (8 failed), 52 grid points done, 7.61 h elapsed
+2026-11-16 04:55:30 [task 0/10] N32_rs4_lref0__om18_T27: 2 worker(s) failed; grid point left pending
+2026-11-16 05:05:22 [task 0/10] >>> N32_rs5.5_lref0.01__om09_T27  E_c/N = -4.426387e-05 +/- 1.59e-07
+2026-11-16 05:05:22 [task 0/10] progress: 4500 workers returned (8 failed), 53 grid points done, 7.77 h elapsed
+2026-11-16 05:12:32 [task 0/10] >>> N32_rs5.5_lref0.01__om63_T27  E_c/N = -1.412875e-06 +/- 3.41e-08
+2026-11-16 05:15:27 [task 0/10] progress: 4600 workers returned (8 failed), 54 grid points done, 7.94 h elapsed
+2026-11-16 05:22:17 [task 0/10] >>> N32_rs5.5_lref0.02__om18_T27  E_c/N = -5.528290e-05 +/- 1.81e-07
+2026-11-16 05:25:21 [task 0/10] >>> N32_rs5.5_lref0.03__om09_T27  E_c/N = -3.182257e-04 +/- 9.41e-07
+2026-11-16 05:25:21 [task 0/10] progress: 4700 workers returned (8 failed), 56 grid points done, 8.10 h elapsed
+2026-11-16 05:35:05 [task 0/10] >>> N32_rs5.5_lref0.03__om63_T27  E_c/N = -1.276920e-05 +/- 1.01e-07
+2026-11-16 05:35:32 [task 0/10] progress: 4800 workers returned (8 failed), 57 grid points done, 8.27 h elapsed
+2026-11-16 05:44:52 [task 0/10] >>> N32_rs5.5_lref0.04__om18_T27  E_c/N = -1.995280e-04 +/- 5.35e-07
+2026-11-16 05:51:40 [task 0/10] progress: 4900 workers returned (8 failed), 58 grid points done, 8.54 h elapsed
+2026-11-16 05:54:40 [task 0/10] >>> N32_rs5.5_lref0.05__om09_T27  E_c/N = -6.332466e-04 +/- 1.75e-06
+2026-11-16 06:01:36 [task 0/10] progress: 5000 workers returned (8 failed), 59 grid points done, 8.71 h elapsed
+2026-11-16 06:02:10 [task 0/10] >>> N32_rs5.5_lref0.05__om63_T27  E_c/N = -3.504401e-05 +/- 1.71e-07
+2026-11-16 06:11:30 [task 0/10] progress: 5100 workers returned (8 failed), 60 grid points done, 8.87 h elapsed
+2026-11-16 06:11:39 [task 0/10] >>> N32_rs5.5_lref0__om18_T27  E_c/N = 2.746774e-15 +/- 6.04e-17
+2026-11-16 06:15:03 [task 0/10] >>> N32_rs5_lref0.01__om09_T27  E_c/N = -4.809102e-05 +/- 1.19e-07
+2026-11-16 06:21:23 [task 0/10] progress: 5200 workers returned (8 failed), 62 grid points done, 9.04 h elapsed
+2026-11-16 06:24:25 [task 0/10] >>> N32_rs5_lref0.01__om63_T27  E_c/N = -1.675171e-06 +/- 4.64e-08
+2026-11-16 06:31:20 [task 0/10] progress: 5300 workers returned (8 failed), 63 grid points done, 9.20 h elapsed
+2026-11-16 06:34:17 [task 0/10] >>> N32_rs5_lref0.02__om18_T27  E_c/N = -6.168733e-05 +/- 1.91e-07
+2026-11-16 06:41:15 [task 0/10] progress: 5400 workers returned (8 failed), 64 grid points done, 9.37 h elapsed
+2026-11-16 06:43:59 [task 0/10] >>> N32_rs5_lref0.03__om09_T27  E_c/N = -3.480619e-04 +/- 7.81e-07
+2026-11-16 06:51:10 [task 0/10] progress: 5500 workers returned (8 failed), 65 grid points done, 9.53 h elapsed
+2026-11-16 06:53:46 [task 0/10] >>> N32_rs5_lref0.03__om63_T27  E_c/N = -1.479570e-05 +/- 1.41e-07
+2026-11-16 07:01:03 [task 0/10] >>> N32_rs5_lref0.04__om18_T27  E_c/N = -2.230944e-04 +/- 5.82e-07
+2026-11-16 07:01:07 [task 0/10] progress: 5600 workers returned (8 failed), 67 grid points done, 9.70 h elapsed
+2026-11-16 07:10:42 [task 0/10] >>> N32_rs5_lref0.05__om09_T27  E_c/N = -6.992071e-04 +/- 1.63e-06
+2026-11-16 07:13:20 [task 0/10] progress: 5700 workers returned (8 failed), 68 grid points done, 9.90 h elapsed
+2026-11-16 07:13:42 [task 0/10] >>> N32_rs5_lref0.05__om63_T27  E_c/N = -4.042816e-05 +/- 2.44e-07
+2026-11-16 07:23:15 [task 0/10] progress: 5800 workers returned (8 failed), 69 grid points done, 10.07 h elapsed
+2026-11-16 07:23:32 [task 0/10] >>> N32_rs5_lref0__om18_T27  E_c/N = 8.936609e-16 +/- 3.13e-17
+2026-11-16 07:33:09 [task 0/10] progress: 5900 workers returned (8 failed), 70 grid points done, 10.23 h elapsed
+2026-11-16 07:33:18 [task 0/10] >>> N32_rs6.5_lref0.01__om09_T27  E_c/N = -3.783862e-05 +/- 9.97e-08
+2026-11-16 07:43:04 [task 0/10] >>> N32_rs6.5_lref0.01__om63_T27  E_c/N = -1.130589e-06 +/- 1.47e-08
+2026-11-16 07:43:04 [task 0/10] progress: 6000 workers returned (8 failed), 72 grid points done, 10.40 h elapsed
+2026-11-16 07:50:25 [task 0/10] >>> N32_rs6.5_lref0.02__om18_T27  E_c/N = -4.538991e-05 +/- 9.48e-08
+2026-11-16 07:52:54 [task 0/10] progress: 6100 workers returned (8 failed), 73 grid points done, 10.56 h elapsed
+2026-11-16 08:00:02 [task 0/10] >>> N32_rs6.5_lref0.03__om09_T27  E_c/N = -2.683203e-04 +/- 8.87e-07
+2026-11-16 08:02:47 [task 0/10] progress: 6200 workers returned (8 failed), 74 grid points done, 10.73 h elapsed
+2026-11-16 08:03:08 [task 0/10] >>> N32_rs6.5_lref0.03__om63_T27  E_c/N = -1.009380e-05 +/- 2.61e-08
+2026-11-16 08:12:39 [task 0/10] progress: 6300 workers returned (8 failed), 75 grid points done, 10.89 h elapsed
+2026-11-16 08:12:51 [task 0/10] >>> N32_rs6.5_lref0.04__om18_T27  E_c/N = -1.628673e-04 +/- 4.35e-07
+2026-11-16 08:22:37 [task 0/10] >>> N32_rs6.5_lref0.05__om09_T27  E_c/N = -5.252080e-04 +/- 1.76e-06
+2026-11-16 08:22:37 [task 0/10] progress: 6400 workers returned (8 failed), 77 grid points done, 11.06 h elapsed
+2026-11-16 08:32:27 [task 0/10] >>> N32_rs6.5_lref0.05__om63_T27  E_c/N = -2.762689e-05 +/- 2.59e-08
+2026-11-16 08:32:28 [task 0/10] progress: 6500 workers returned (8 failed), 78 grid points done, 11.22 h elapsed
+2026-11-16 08:40:01 [task 0/10] >>> N32_rs6.5_lref0__om18_T27  E_c/N = 1.422388e-15 +/- 2.20e-17
+2026-11-16 08:42:21 [task 0/10] progress: 6600 workers returned (8 failed), 79 grid points done, 11.39 h elapsed
+2026-11-16 08:49:26 [task 0/10] >>> N32_rs6_lref0.01__om09_T27  E_c/N = -4.078865e-05 +/- 8.34e-08
+2026-11-16 08:52:14 [task 0/10] progress: 6700 workers returned (8 failed), 80 grid points done, 11.55 h elapsed
+2026-11-16 08:59:06 [task 0/10] >>> N32_rs6_lref0.01__om63_T27  E_c/N = -1.255529e-06 +/- 2.41e-08
+2026-11-16 09:02:07 [task 0/10] progress: 6800 workers returned (8 failed), 81 grid points done, 11.72 h elapsed
+2026-11-16 09:02:11 [task 0/10] >>> N32_rs6_lref0.02__om18_T27  E_c/N = -4.991552e-05 +/- 6.06e-08
+2026-11-16 09:11:59 [task 0/10] >>> N32_rs6_lref0.03__om09_T27  E_c/N = -2.915752e-04 +/- 6.42e-07
+2026-11-16 09:12:02 [task 0/10] progress: 6900 workers returned (8 failed), 83 grid points done, 11.88 h elapsed
+2026-11-16 09:21:44 [task 0/10] >>> N32_rs6_lref0.03__om63_T27  E_c/N = -1.129869e-05 +/- 5.15e-08
+2026-11-16 09:21:55 [task 0/10] progress: 7000 workers returned (8 failed), 84 grid points done, 12.05 h elapsed
+2026-11-16 09:31:29 [task 0/10] >>> N32_rs6_lref0.04__om18_T27  E_c/N = -1.797172e-04 +/- 3.03e-07
+2026-11-16 09:31:49 [task 0/10] progress: 7100 workers returned (8 failed), 85 grid points done, 12.21 h elapsed
+2026-11-16 09:38:49 [task 0/10] >>> N32_rs6_lref0.05__om09_T27  E_c/N = -5.753874e-04 +/- 1.41e-06
+2026-11-16 09:42:00 [task 0/10] progress: 7200 workers returned (8 failed), 86 grid points done, 12.38 h elapsed
+2026-11-16 09:48:24 [task 0/10] >>> N32_rs6_lref0.05__om63_T27  E_c/N = -3.097756e-05 +/- 5.21e-08
+2026-11-16 09:51:34 [task 0/10] >>> N32_rs6_lref0__om18_T27  E_c/N = 2.040548e-15 +/- 4.48e-18
+2026-11-16 09:58:08 [task 0/10] progress: 7300 workers returned (8 failed), 88 grid points done, 12.65 h elapsed
+2026-11-16 10:01:24 [task 0/10] >>> N32_rs7.5_lref0.01__om09_T27  E_c/N = -3.237721e-05 +/- 1.92e-07
+2026-11-16 10:08:04 [task 0/10] progress: 7400 workers returned (8 failed), 89 grid points done, 12.82 h elapsed
+2026-11-16 10:11:11 [task 0/10] >>> N32_rs7.5_lref0.01__om63_T27  E_c/N = -8.956370e-07 +/- 1.20e-08
+2026-11-16 10:18:00 [task 0/10] progress: 7500 workers returned (8 failed), 90 grid points done, 12.98 h elapsed
+2026-11-16 10:20:51 [task 0/10] >>> N32_rs7.5_lref0.02__om18_T27  E_c/N = -3.770872e-05 +/- 1.85e-07
+2026-11-16 10:27:53 [task 0/10] progress: 7600 workers returned (8 failed), 91 grid points done, 13.15 h elapsed
+2026-11-16 10:28:14 [task 0/10] >>> N32_rs7.5_lref0.03__om09_T27  E_c/N = -2.279676e-04 +/- 8.85e-07
+2026-11-16 10:37:52 [task 0/10] >>> N32_rs7.5_lref0.03__om63_T27  E_c/N = -8.111874e-06 +/- 5.17e-08
+2026-11-16 10:37:52 [task 0/10] progress: 7700 workers returned (8 failed), 93 grid points done, 13.31 h elapsed
+2026-11-16 10:41:12 [task 0/10] >>> N32_rs7.5_lref0.04__om18_T27  E_c/N = -1.350490e-04 +/- 5.26e-07
+2026-11-16 10:47:44 [task 0/10] progress: 7800 workers returned (8 failed), 94 grid points done, 13.48 h elapsed
+2026-11-16 10:50:45 [task 0/10] >>> N32_rs7.5_lref0.05__om09_T27  E_c/N = -4.407187e-04 +/- 1.55e-06
+2026-11-16 10:57:37 [task 0/10] progress: 7900 workers returned (8 failed), 95 grid points done, 13.64 h elapsed
+2026-11-16 11:00:24 [task 0/10] >>> N32_rs7.5_lref0.05__om63_T27  E_c/N = -2.226098e-05 +/- 1.12e-07
+2026-11-16 11:07:34 [task 0/10] progress: 8000 workers returned (8 failed), 96 grid points done, 13.81 h elapsed
+2026-11-16 11:10:10 [task 0/10] >>> N32_rs7.5_lref0__om18_T27  E_c/N = 1.584809e-15 +/- 1.12e-17
+2026-11-16 11:19:40 [task 0/10] progress: 8100 workers returned (8 failed), 97 grid points done, 14.01 h elapsed
+2026-11-16 11:19:44 [task 0/10] >>> N32_rs7_lref0.01__om09_T27  E_c/N = -3.503336e-05 +/- 9.13e-08
+2026-11-16 11:27:09 [task 0/10] >>> N32_rs7_lref0.01__om63_T27  E_c/N = -1.015533e-06 +/- 1.18e-08
+2026-11-16 11:29:38 [task 0/10] progress: 8200 workers returned (8 failed), 99 grid points done, 14.18 h elapsed
+2026-11-16 11:36:48 [task 0/10] >>> N32_rs7_lref0.02__om18_T27  E_c/N = -4.136125e-05 +/- 1.16e-07
+2026-11-16 11:39:35 [task 0/10] progress: 8300 workers returned (8 failed), 100 grid points done, 14.34 h elapsed
+2026-11-16 11:40:02 [task 0/10] >>> N32_rs7_lref0.03__om09_T27  E_c/N = -2.474285e-04 +/- 5.51e-07
+2026-11-16 11:49:28 [task 0/10] progress: 8400 workers returned (8 failed), 101 grid points done, 14.51 h elapsed
+2026-11-16 11:49:44 [task 0/10] >>> N32_rs7_lref0.03__om63_T27  E_c/N = -9.058947e-06 +/- 4.56e-08
+2026-11-16 11:59:23 [task 0/10] progress: 8500 workers returned (8 failed), 102 grid points done, 14.67 h elapsed
+2026-11-16 11:59:32 [task 0/10] >>> N32_rs7_lref0.04__om18_T27  E_c/N = -1.481957e-04 +/- 3.71e-07
+2026-11-16 12:09:10 [task 0/10] >>> N32_rs7_lref0.05__om09_T27  E_c/N = -4.810838e-04 +/- 1.09e-06
+2026-11-16 12:09:17 [task 0/10] progress: 8600 workers returned (8 failed), 104 grid points done, 14.84 h elapsed
+2026-11-16 12:16:35 [task 0/10] >>> N32_rs7_lref0.05__om63_T27  E_c/N = -2.478783e-05 +/- 9.53e-08
+2026-11-16 12:19:11 [task 0/10] progress: 8700 workers returned (8 failed), 105 grid points done, 15.00 h elapsed
+2026-11-16 12:26:11 [task 0/10] >>> N32_rs7_lref0__om18_T27  E_c/N = 1.868190e-15 +/- 1.46e-17
+2026-11-16 12:29:03 [task 0/10] progress: 8800 workers returned (8 failed), 106 grid points done, 15.17 h elapsed
+2026-11-16 12:29:25 [task 0/10] >>> N32_rs8_lref0.01__om09_T27  E_c/N = -3.015572e-05 +/- 5.03e-08
+2026-11-16 12:40:32 [task 0/10] progress: 8900 workers returned (8 failed), 107 grid points done, 15.36 h elapsed
+2026-11-16 12:40:32 [task 0/10] FAIL N32_rs8_lref0.02__om18_T27 twist=2 seed=303: exit 2
+2026-11-16 12:40:32 [task 0/10] FAIL N32_rs8_lref0.01__om63_T27 twist=20 seed=202: exit 2
+2026-11-16 12:40:32 [task 0/10] FAIL N32_rs8_lref0.02__om18_T27 twist=2 seed=101: exit 2
+2026-11-16 12:40:32 [task 0/10] FAIL N32_rs8_lref0.01__om63_T27 twist=24 seed=303: exit 2
+2026-11-16 12:40:32 [task 0/10] FAIL N32_rs8_lref0.01__om63_T27 twist=17 seed=202: exit 2
+2026-11-16 12:40:32 [task 0/10] FAIL N32_rs8_lref0.01__om63_T27 twist=18 seed=202: exit 2
+2026-11-16 12:40:32 [task 0/10] FAIL N32_rs8_lref0.01__om63_T27 twist=19 seed=303: exit 2
+2026-11-16 12:40:32 [task 0/10] FAIL N32_rs8_lref0.01__om63_T27 twist=16 seed=303: exit 2
+2026-11-16 12:40:32 [task 0/10] FAIL N32_rs8_lref0.02__om18_T27 twist=4 seed=202: exit 2
+2026-11-16 12:40:32 [task 0/10] FAIL N32_rs8_lref0.01__om63_T27 twist=22 seed=303: exit 2
+2026-11-16 12:40:32 [task 0/10] N32_rs8_lref0.01__om63_T27: 7 worker(s) failed; grid point left pending
+2026-11-16 12:50:24 [task 0/10] progress: 9000 workers returned (18 failed), 107 grid points done, 15.52 h elapsed
+2026-11-16 12:50:25 [task 0/10] N32_rs8_lref0.02__om18_T27: 3 worker(s) failed; grid point left pending
+2026-11-16 13:00:14 [task 0/10] >>> N32_rs8_lref0.03__om09_T27  E_c/N = -2.111908e-04 +/- 4.55e-07
+2026-11-16 13:00:15 [task 0/10] progress: 9100 workers returned (18 failed), 108 grid points done, 15.69 h elapsed
+2026-11-16 13:05:58 [task 0/10] >>> N32_rs8_lref0.03__om63_T27  E_c/N = -7.361285e-06 +/- 2.62e-08
+2026-11-16 13:10:08 [task 0/10] progress: 9200 workers returned (18 failed), 109 grid points done, 15.85 h elapsed
+2026-11-16 13:15:34 [task 0/10] >>> N32_rs8_lref0.04__om18_T27  E_c/N = -1.238161e-04 +/- 2.48e-07
+2026-11-16 13:20:00 [task 0/10] progress: 9300 workers returned (18 failed), 110 grid points done, 16.01 h elapsed
+2026-11-16 13:25:09 [task 0/10] >>> N32_rs8_lref0.05__om09_T27  E_c/N = -4.058644e-04 +/- 9.39e-07
+2026-11-16 13:29:53 [task 0/10] >>> N32_rs8_lref0.05__om63_T27  E_c/N = -2.019087e-05 +/- 3.42e-08
+2026-11-16 13:29:53 [task 0/10] progress: 9400 workers returned (18 failed), 112 grid points done, 16.18 h elapsed
+2026-11-16 13:39:45 [task 0/10] >>> N32_rs8_lref0__om18_T27  E_c/N = 3.529413e-16 +/- 2.09e-17
+2026-11-16 13:39:45 [task 0/10] progress: 9500 workers returned (18 failed), 113 grid points done, 16.34 h elapsed
+2026-11-16 13:39:46 [task 0/10] >>> N32_rs2.5_lref0.01__om09_T8  E_c/N = -7.057233e-05 +/- 5.67e-07
+2026-11-16 13:45:10 [task 0/10] >>> N32_rs2.5_lref0.01__om63_T8  E_c/N = -3.963512e-06 +/- 1.14e-07
+2026-11-16 13:47:43 [task 0/10] >>> N32_rs2.5_lref0.02__om18_T8  E_c/N = -1.097982e-04 +/- 6.82e-07
+2026-11-16 13:49:35 [task 0/10] >>> N32_rs2.5_lref0.03__om09_T8  E_c/N = -5.297178e-04 +/- 2.07e-06
+2026-11-16 13:49:39 [task 0/10] >>> N32_rs2.5_lref0.03__om63_T8  E_c/N = -3.487146e-05 +/- 3.46e-07
+2026-11-16 13:49:39 [task 0/10] progress: 9600 workers returned (18 failed), 118 grid points done, 16.51 h elapsed
+2026-11-16 13:55:00 [task 0/10] >>> N32_rs2.5_lref0.04__om18_T8  E_c/N = -4.044895e-04 +/- 1.56e-06
+2026-11-16 13:57:36 [task 0/10] >>> N32_rs2.5_lref0.05__om09_T8  E_c/N = -1.128360e-03 +/- 4.11e-06
+2026-11-16 13:59:26 [task 0/10] >>> N32_rs2.5_lref0.05__om63_T8  E_c/N = -9.538117e-05 +/- 5.90e-07
+2026-11-16 13:59:32 [task 0/10] >>> N32_rs2.5_lref0__om18_T8  E_c/N = 1.845745e-15 +/- 4.24e-17
+2026-11-16 14:04:33 [task 0/10] progress: 9700 workers returned (18 failed), 122 grid points done, 16.76 h elapsed
+2026-11-16 14:04:53 [task 0/10] >>> N32_rs2_lref0.01__om09_T8  E_c/N = -7.362599e-05 +/- 1.48e-06
+2026-11-16 14:07:29 [task 0/10] >>> N32_rs2_lref0.01__om63_T8  E_c/N = -4.825374e-06 +/- 2.07e-07
+2026-11-16 14:09:19 [task 0/10] >>> N32_rs2_lref0.02__om18_T8  E_c/N = -1.205490e-04 +/- 1.49e-06
+2026-11-16 14:09:25 [task 0/10] >>> N32_rs2_lref0.03__om09_T8  E_c/N = -5.520810e-04 +/- 3.24e-06
+2026-11-16 14:14:31 [task 0/10] progress: 9800 workers returned (18 failed), 126 grid points done, 16.92 h elapsed
+2026-11-16 14:14:45 [task 0/10] >>> N32_rs2_lref0.03__om63_T8  E_c/N = -4.251395e-05 +/- 5.63e-07
+2026-11-16 14:17:21 [task 0/10] >>> N32_rs2_lref0.04__om18_T8  E_c/N = -4.445735e-04 +/- 2.38e-06
+2026-11-16 14:19:11 [task 0/10] >>> N32_rs2_lref0.05__om09_T8  E_c/N = -1.188859e-03 +/- 4.12e-06
+2026-11-16 14:19:18 [task 0/10] >>> N32_rs2_lref0.05__om63_T8  E_c/N = -1.163872e-04 +/- 8.49e-07
+2026-11-16 14:24:25 [task 0/10] progress: 9900 workers returned (18 failed), 130 grid points done, 17.09 h elapsed
+2026-11-16 14:24:44 [task 0/10] >>> N32_rs2_lref0__om18_T8  E_c/N = 2.081667e-15 +/- 2.89e-17
+2026-11-16 14:27:11 [task 0/10] >>> N32_rs3.5_lref0.01__om09_T8  E_c/N = -6.158005e-05 +/- 4.44e-07
+2026-11-16 14:29:03 [task 0/10] >>> N32_rs3.5_lref0.01__om63_T8  E_c/N = -2.850724e-06 +/- 1.36e-07
+2026-11-16 14:29:09 [task 0/10] >>> N32_rs3.5_lref0.02__om18_T8  E_c/N = -8.750710e-05 +/- 5.20e-07
+2026-11-16 14:34:20 [task 0/10] progress: 10000 workers returned (18 failed), 134 grid points done, 17.25 h elapsed
+2026-11-16 14:34:27 [task 0/10] >>> N32_rs3.5_lref0.03__om09_T8  E_c/N = -4.542639e-04 +/- 1.22e-06
+2026-11-16 14:37:02 [task 0/10] >>> N32_rs3.5_lref0.03__om63_T8  E_c/N = -2.425908e-05 +/- 3.92e-07
+2026-11-16 14:38:58 [task 0/10] >>> N32_rs3.5_lref0.04__om18_T8  E_c/N = -3.189558e-04 +/- 1.02e-06
+2026-11-16 14:39:02 [task 0/10] >>> N32_rs3.5_lref0.05__om09_T8  E_c/N = -9.435019e-04 +/- 2.44e-06
+2026-11-16 14:44:15 [task 0/10] progress: 10100 workers returned (18 failed), 138 grid points done, 17.42 h elapsed
+2026-11-16 14:44:29 [task 0/10] >>> N32_rs3.5_lref0.05__om63_T8  E_c/N = -6.583458e-05 +/- 6.36e-07
+2026-11-16 14:46:54 [task 0/10] >>> N32_rs3.5_lref0__om18_T8  E_c/N = 3.464820e-15 +/- 4.39e-17
+2026-11-16 14:48:48 [task 0/10] >>> N32_rs3_lref0.01__om09_T8  E_c/N = -6.540213e-05 +/- 1.48e-06
+2026-11-16 14:48:55 [task 0/10] >>> N32_rs3_lref0.01__om63_T8  E_c/N = -2.883068e-06 +/- 2.31e-07
+2026-11-16 14:54:16 [task 0/10] >>> N32_rs3_lref0.02__om18_T8  E_c/N = -9.683927e-05 +/- 1.54e-06
+2026-11-16 14:54:16 [task 0/10] progress: 10200 workers returned (18 failed), 143 grid points done, 17.59 h elapsed
+2026-11-16 14:56:47 [task 0/10] >>> N32_rs3_lref0.03__om09_T8  E_c/N = -4.925634e-04 +/- 4.44e-06
+2026-11-16 14:58:40 [task 0/10] >>> N32_rs3_lref0.03__om63_T8  E_c/N = -2.753482e-05 +/- 6.85e-07
+2026-11-16 14:58:48 [task 0/10] >>> N32_rs3_lref0.04__om18_T8  E_c/N = -3.579353e-04 +/- 3.04e-06
+2026-11-16 15:04:09 [task 0/10] >>> N32_rs3_lref0.05__om09_T8  E_c/N = -1.037803e-03 +/- 6.52e-06
+2026-11-16 15:04:09 [task 0/10] progress: 10300 workers returned (18 failed), 147 grid points done, 17.75 h elapsed
+2026-11-16 15:06:40 [task 0/10] >>> N32_rs3_lref0.05__om63_T8  E_c/N = -7.647682e-05 +/- 1.12e-06
+2026-11-16 15:08:33 [task 0/10] >>> N32_rs3_lref0__om18_T8  E_c/N = 5.113965e-15 +/- 9.64e-17
+2026-11-16 15:08:40 [task 0/10] >>> N32_rs4.5_lref0.01__om09_T8  E_c/N = -5.148606e-05 +/- 3.49e-07
+2026-11-16 15:14:00 [task 0/10] >>> N32_rs4.5_lref0.01__om63_T8  E_c/N = -1.878013e-06 +/- 1.08e-07
+2026-11-16 15:14:03 [task 0/10] progress: 10400 workers returned (18 failed), 151 grid points done, 17.92 h elapsed
+2026-11-16 15:16:31 [task 0/10] >>> N32_rs4.5_lref0.02__om18_T8  E_c/N = -6.809926e-05 +/- 4.12e-07
+2026-11-16 15:18:24 [task 0/10] >>> N32_rs4.5_lref0.03__om09_T8  E_c/N = -3.753571e-04 +/- 1.06e-06
+2026-11-16 15:18:31 [task 0/10] >>> N32_rs4.5_lref0.03__om63_T8  E_c/N = -1.685444e-05 +/- 3.06e-07
+2026-11-16 15:23:50 [task 0/10] >>> N32_rs4.5_lref0.04__om18_T8  E_c/N = -2.472385e-04 +/- 7.67e-07
+2026-11-16 15:26:05 [task 0/10] progress: 10500 workers returned (18 failed), 155 grid points done, 18.12 h elapsed
+2026-11-16 15:26:23 [task 0/10] >>> N32_rs4.5_lref0.05__om09_T8  E_c/N = -7.621437e-04 +/- 1.62e-06
+2026-11-16 15:28:15 [task 0/10] >>> N32_rs4.5_lref0.05__om63_T8  E_c/N = -4.621040e-05 +/- 4.83e-07
+2026-11-16 15:28:22 [task 0/10] >>> N32_rs4.5_lref0__om18_T8  E_c/N = 2.856511e-15 +/- 6.12e-18
+2026-11-16 15:33:40 [task 0/10] >>> N32_rs4_lref0.01__om09_T8  E_c/N = -5.648497e-05 +/- 9.11e-07
+2026-11-16 15:36:08 [task 0/10] progress: 10600 workers returned (18 failed), 159 grid points done, 18.28 h elapsed
+2026-11-16 15:36:14 [task 0/10] >>> N32_rs4_lref0.01__om63_T8  E_c/N = -2.061215e-06 +/- 2.10e-07
+2026-11-16 15:38:06 [task 0/10] >>> N32_rs4_lref0.02__om18_T8  E_c/N = -7.668876e-05 +/- 1.03e-06
+2026-11-16 15:38:14 [task 0/10] >>> N32_rs4_lref0.03__om09_T8  E_c/N = -4.147243e-04 +/- 2.29e-06
+2026-11-16 15:43:31 [task 0/10] >>> N32_rs4_lref0.03__om63_T8  E_c/N = -1.934087e-05 +/- 6.19e-07
+2026-11-16 15:46:07 [task 0/10] progress: 10700 workers returned (18 failed), 163 grid points done, 18.45 h elapsed
+2026-11-16 15:46:12 [task 0/10] >>> N32_rs4_lref0.04__om18_T8  E_c/N = -2.798019e-04 +/- 1.92e-06
+2026-11-16 15:48:13 [task 0/10] >>> N32_rs4_lref0.05__om63_T8  E_c/N = -5.350018e-05 +/- 1.02e-06
+2026-11-16 15:48:34 [task 0/10] >>> N32_rs4_lref0.05__om09_T8  E_c/N = -8.509877e-04 +/- 3.21e-06
+2026-11-16 15:53:26 [task 0/10] >>> N32_rs4_lref0__om18_T8  E_c/N = 3.777072e-15 +/- 5.67e-17
+2026-11-16 15:56:04 [task 0/10] >>> N32_rs5.5_lref0.01__om09_T8  E_c/N = -4.516159e-05 +/- 1.69e-07
+2026-11-16 15:57:35 [task 0/10] progress: 10800 workers returned (18 failed), 168 grid points done, 18.64 h elapsed
+2026-11-16 15:57:51 [task 0/10] >>> N32_rs5.5_lref0.01__om63_T8  E_c/N = -1.510277e-06 +/- 1.39e-08
+2026-11-16 15:58:02 [task 0/10] >>> N32_rs5.5_lref0.02__om18_T8  E_c/N = -5.621409e-05 +/- 1.85e-07
+2026-11-16 16:03:16 [task 0/10] >>> N32_rs5.5_lref0.03__om09_T8  E_c/N = -3.219382e-04 +/- 1.34e-06
+2026-11-16 16:05:54 [task 0/10] >>> N32_rs5.5_lref0.03__om63_T8  E_c/N = -1.311490e-05 +/- 7.02e-08
+2026-11-16 16:07:30 [task 0/10] progress: 10900 workers returned (18 failed), 172 grid points done, 18.81 h elapsed
+2026-11-16 16:07:49 [task 0/10] >>> N32_rs5.5_lref0.04__om18_T8  E_c/N = -2.019076e-04 +/- 7.95e-07
+2026-11-16 16:09:28 [task 0/10] >>> N32_rs5.5_lref0.05__om09_T8  E_c/N = -6.395730e-04 +/- 2.64e-06
+2026-11-16 16:13:04 [task 0/10] >>> N32_rs5.5_lref0.05__om63_T8  E_c/N = -3.570464e-05 +/- 1.75e-07
+2026-11-16 16:15:45 [task 0/10] >>> N32_rs5.5_lref0__om18_T8  E_c/N = 2.153369e-15 +/- 4.56e-17
+2026-11-16 16:17:24 [task 0/10] progress: 11000 workers returned (18 failed), 176 grid points done, 18.97 h elapsed
+2026-11-16 16:17:35 [task 0/10] >>> N32_rs5_lref0.01__om09_T8  E_c/N = -4.763181e-05 +/- 4.90e-07
+2026-11-16 16:17:48 [task 0/10] >>> N32_rs5_lref0.01__om63_T8  E_c/N = -1.574004e-06 +/- 1.31e-07
+2026-11-16 16:23:02 [task 0/10] >>> N32_rs5_lref0.02__om18_T8  E_c/N = -6.102778e-05 +/- 6.10e-07
+2026-11-16 16:25:34 [task 0/10] >>> N32_rs5_lref0.03__om09_T8  E_c/N = -3.454365e-04 +/- 1.56e-06
+2026-11-16 16:27:18 [task 0/10] progress: 11100 workers returned (18 failed), 180 grid points done, 19.14 h elapsed
+2026-11-16 16:27:27 [task 0/10] >>> N32_rs5_lref0.03__om63_T8  E_c/N = -1.443887e-05 +/- 3.99e-07
+2026-11-16 16:28:21 [task 0/10] >>> N32_rs5_lref0.04__om18_T8  E_c/N = -2.212035e-04 +/- 1.28e-06
+2026-11-16 16:32:50 [task 0/10] >>> N32_rs5_lref0.05__om09_T8  E_c/N = -6.941576e-04 +/- 2.53e-06
+2026-11-16 16:35:29 [task 0/10] >>> N32_rs5_lref0.05__om63_T8  E_c/N = -3.974887e-05 +/- 6.77e-07
+2026-11-16 16:37:15 [task 0/10] progress: 11200 workers returned (18 failed), 184 grid points done, 19.30 h elapsed
+2026-11-16 16:37:20 [task 0/10] >>> N32_rs5_lref0__om18_T8  E_c/N = 1.168047e-15 +/- 1.22e-17
+2026-11-16 16:37:33 [task 0/10] >>> N32_rs6.5_lref0.01__om09_T8  E_c/N = -3.768740e-05 +/- 2.73e-07
+2026-11-16 16:42:46 [task 0/10] >>> N32_rs6.5_lref0.01__om63_T8  E_c/N = -1.101632e-06 +/- 6.10e-08
+2026-11-16 16:45:21 [task 0/10] >>> N32_rs6.5_lref0.02__om18_T8  E_c/N = -4.535212e-05 +/- 2.93e-07
+2026-11-16 16:47:09 [task 0/10] progress: 11300 workers returned (18 failed), 188 grid points done, 19.47 h elapsed
+2026-11-16 16:47:11 [task 0/10] >>> N32_rs6.5_lref0.03__om09_T8  E_c/N = -2.692021e-04 +/- 1.02e-06
+2026-11-16 16:47:26 [task 0/10] >>> N32_rs6.5_lref0.03__om63_T8  E_c/N = -1.005198e-05 +/- 1.76e-07
+2026-11-16 16:52:38 [task 0/10] >>> N32_rs6.5_lref0.04__om18_T8  E_c/N = -1.633497e-04 +/- 7.30e-07
+2026-11-16 16:55:21 [task 0/10] >>> N32_rs6.5_lref0.05__om09_T8  E_c/N = -5.276678e-04 +/- 1.81e-06
+2026-11-16 16:57:02 [task 0/10] progress: 11400 workers returned (18 failed), 192 grid points done, 19.63 h elapsed
+2026-11-16 16:57:21 [task 0/10] >>> N32_rs6.5_lref0__om18_T8  E_c/N = 1.765948e-15 +/- 4.93e-17
+2026-11-16 16:57:41 [task 0/10] >>> N32_rs6.5_lref0.05__om63_T8  E_c/N = -2.763075e-05 +/- 2.89e-07
+2026-11-16 17:02:25 [task 0/10] >>> N32_rs6_lref0.01__om09_T8  E_c/N = -4.155154e-05 +/- 4.25e-07
+2026-11-16 17:05:12 [task 0/10] >>> N32_rs6_lref0.01__om63_T8  E_c/N = -1.285602e-06 +/- 8.11e-08
+2026-11-16 17:06:55 [task 0/10] >>> N32_rs6_lref0.02__om18_T8  E_c/N = -5.063045e-05 +/- 4.53e-07
+2026-11-16 17:06:57 [task 0/10] progress: 11500 workers returned (18 failed), 197 grid points done, 19.80 h elapsed
+2026-11-16 17:07:31 [task 0/10] >>> N32_rs6_lref0.03__om09_T8  E_c/N = -2.951362e-04 +/- 1.41e-06
+2026-11-16 17:12:17 [task 0/10] >>> N32_rs6_lref0.03__om63_T8  E_c/N = -1.144758e-05 +/- 2.49e-07
+2026-11-16 17:15:02 [task 0/10] >>> N32_rs6_lref0.04__om18_T8  E_c/N = -1.817617e-04 +/- 9.56e-07
+2026-11-16 17:16:45 [task 0/10] >>> N32_rs6_lref0.05__om09_T8  E_c/N = -5.816975e-04 +/- 2.11e-06
+2026-11-16 17:16:49 [task 0/10] progress: 11600 workers returned (18 failed), 201 grid points done, 19.96 h elapsed
+2026-11-16 17:17:22 [task 0/10] >>> N32_rs6_lref0.05__om63_T8  E_c/N = -3.131998e-05 +/- 4.22e-07
+2026-11-16 17:22:09 [task 0/10] >>> N32_rs6_lref0__om18_T8  E_c/N = 2.871547e-15 +/- 3.86e-17
+2026-11-16 17:24:51 [task 0/10] >>> N32_rs7.5_lref0.01__om09_T8  E_c/N = -3.250917e-05 +/- 1.20e-07
+2026-11-16 17:26:37 [task 0/10] >>> N32_rs7.5_lref0.01__om63_T8  E_c/N = -9.365476e-07 +/- 1.70e-08
+2026-11-16 17:26:42 [task 0/10] progress: 11700 workers returned (18 failed), 205 grid points done, 20.13 h elapsed
+2026-11-16 17:27:47 [task 0/10] >>> N32_rs7.5_lref0.02__om18_T8  E_c/N = -3.787318e-05 +/- 9.86e-08
+2026-11-16 17:31:59 [task 0/10] >>> N32_rs7.5_lref0.03__om09_T8  E_c/N = -2.280817e-04 +/- 4.56e-07
+2026-11-16 17:34:42 [task 0/10] >>> N32_rs7.5_lref0.03__om63_T8  E_c/N = -8.232130e-06 +/- 4.17e-08
+2026-11-16 17:36:29 [task 0/10] >>> N32_rs7.5_lref0.04__om18_T8  E_c/N = -1.352969e-04 +/- 2.85e-07
+2026-11-16 17:36:34 [task 0/10] progress: 11800 workers returned (18 failed), 209 grid points done, 20.29 h elapsed
+2026-11-16 17:37:07 [task 0/10] >>> N32_rs7.5_lref0.05__om09_T8  E_c/N = -4.407451e-04 +/- 9.04e-07
+2026-11-16 17:41:51 [task 0/10] >>> N32_rs7.5_lref0.05__om63_T8  E_c/N = -2.245682e-05 +/- 6.50e-08
+2026-11-16 17:44:33 [task 0/10] >>> N32_rs7.5_lref0__om18_T8  E_c/N = 1.247844e-15 +/- 2.03e-17
+2026-11-16 17:46:20 [task 0/10] >>> N32_rs7_lref0.01__om09_T8  E_c/N = -3.482730e-05 +/- 2.83e-07
+2026-11-16 17:46:53 [task 0/10] progress: 11900 workers returned (18 failed), 213 grid points done, 20.46 h elapsed
+2026-11-16 17:46:58 [task 0/10] >>> N32_rs7_lref0.01__om63_T8  E_c/N = -9.548398e-07 +/- 7.43e-08
+2026-11-16 17:51:44 [task 0/10] >>> N32_rs7_lref0.02__om18_T8  E_c/N = -4.110932e-05 +/- 4.04e-07
+2026-11-16 17:54:23 [task 0/10] >>> N32_rs7_lref0.03__om09_T8  E_c/N = -2.468489e-04 +/- 1.13e-06
+2026-11-16 17:56:13 [task 0/10] >>> N32_rs7_lref0.03__om63_T8  E_c/N = -8.878346e-06 +/- 2.48e-07
+2026-11-16 17:56:49 [task 0/10] >>> N32_rs7_lref0.04__om18_T8  E_c/N = -1.477165e-04 +/- 1.00e-06
+2026-11-16 17:57:57 [task 0/10] progress: 12000 workers returned (18 failed), 218 grid points done, 20.65 h elapsed
+2026-11-16 18:01:34 [task 0/10] >>> N32_rs7_lref0.05__om09_T8  E_c/N = -4.802710e-04 +/- 2.02e-06
+2026-11-16 18:04:15 [task 0/10] >>> N32_rs7_lref0.05__om63_T8  E_c/N = -2.449006e-05 +/- 4.52e-07
+2026-11-16 18:06:04 [task 0/10] >>> N32_rs7_lref0__om18_T8  E_c/N = 1.841120e-15 +/- 2.01e-17
+2026-11-16 18:06:38 [task 0/10] >>> N32_rs8_lref0.01__om09_T8  E_c/N = -3.021605e-05 +/- 9.26e-08
+2026-11-16 18:11:03 [task 0/10] progress: 12100 workers returned (18 failed), 222 grid points done, 20.87 h elapsed
+2026-11-16 18:11:27 [task 0/10] >>> N32_rs8_lref0.01__om63_T8  E_c/N = -8.031485e-07 +/- 1.30e-08
+2026-11-16 18:14:07 [task 0/10] >>> N32_rs8_lref0.02__om18_T8  E_c/N = -3.473187e-05 +/- 8.08e-08
+2026-11-16 18:15:54 [task 0/10] >>> N32_rs8_lref0.03__om09_T8  E_c/N = -2.120637e-04 +/- 2.63e-07
+2026-11-16 18:16:32 [task 0/10] >>> N32_rs8_lref0.03__om63_T8  E_c/N = -7.353648e-06 +/- 4.11e-08
+2026-11-16 18:20:58 [task 0/10] progress: 12200 workers returned (18 failed), 226 grid points done, 21.03 h elapsed
+2026-11-16 18:21:14 [task 0/10] >>> N32_rs8_lref0.04__om18_T8  E_c/N = -1.243036e-04 +/- 1.92e-07
+2026-11-16 18:23:38 [task 0/10] >>> N32_rs8_lref0.05__om09_T8  E_c/N = -4.077611e-04 +/- 4.60e-07
+2026-11-16 18:25:10 [task 0/10] >>> N32_rs8_lref0.05__om63_T8  E_c/N = -2.022119e-05 +/- 7.48e-08
+2026-11-16 18:25:39 [task 0/10] >>> N32_rs8_lref0__om18_T8  E_c/N = 2.321061e-15 +/- 2.65e-17
+2026-11-16 18:25:39 [task 0/10] task finished: 230 grid points completed, 12285 workers run, 18 failed, 21.11 h

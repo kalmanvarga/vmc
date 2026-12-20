@@ -1,0 +1,27 @@
+# per-twist table (mean over seeds)
+# twist   nseed   mean(Ec/N)        seed-SE
+      1       3 -4.1349466667e-04 5.861e-06
+      2       3 -3.9268266667e-04 6.524e-06
+      3       3 -4.3253866667e-04 4.170e-06
+      4       3 -4.1698033333e-04 2.776e-06
+      5       3 -3.8821866667e-04 1.369e-05
+      6       3 -4.0223233333e-04 7.609e-06
+      7       3 -3.8246200000e-04 7.575e-06
+      8       3 -4.0730700000e-04 6.504e-06
+
+# ---- E_c/N at the input kappa_ph (fixed kappa) ----
+#   workers            = 24
+#   base seeds         = 3
+#   completed twists   = 8
+#   MEAN               = -4.0448954167e-04
+#   SE (across seeds)  = 1.557e-06   <-- quote this
+#   WARNING: only 3 seeds; the SE itself is uncertain by ~50%
+#   twist-mean scatter = 1.659e-05  (diagnostic only: twist dependence, not an error)
+#   mean worker SE     = 1.377e-05
+#   within-seed twist sd / worker SE = 1.45
+#   seed      101: mean=-4.0750450000e-04  n=8
+#   seed      202: mean=-4.0230925000e-04  n=8
+#   seed      303: mean=-4.0365487500e-04  n=8
+
+# (no kappa grid in these runs: E_c is at the FIXED input kappa_ph and is not the
+#  variational minimum -- rerun with nkappa>0 to obtain E_c(kappa*).)
