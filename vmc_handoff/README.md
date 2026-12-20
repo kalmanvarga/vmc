@@ -23,7 +23,7 @@ analysis/    post-processing of sweep_results.csv
   accuracy_report.py           the detailed accuracy report for one TABC run (used in the N=54 accuracy test)
 tests/       local_smoke_test.sh (end-to-end check without a scheduler) and the original N=54 test input
 docs/        project notes: START_HERE.md first, then REVIEW_..., PATCH_NOTES_..., results
-data/        put the sweep_results.csv files here (see data/README.md)
+data/        Contains the full datasets from the ACES runs (see data/README.md for information on how to access these large files)
 ```
 
 `docs/START_HERE.md` and the other notes were written inside a Claude project and refer to paths
